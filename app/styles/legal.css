@@ -1,0 +1,288 @@
+/* Scoped styles for Privacy Policy & Terms and Conditions pages */
+.legal-page #page-hero {
+  background: linear-gradient(135deg, #0f1923, #162130);
+  padding: 130px 5% 70px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.legal-page .hero-bg-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.legal-page .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: none;
+  opacity: 1;
+}
+.legal-page .orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(247, 148, 29, 0.12), transparent 70%);
+  top: -100px;
+  right: -100px;
+  animation: none;
+}
+.legal-page .orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(41, 171, 226, 0.1), transparent 70%);
+  bottom: 50px;
+  left: 5%;
+  animation: none;
+}
+.legal-page .orb-3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(247, 148, 29, 0.08), transparent 70%);
+  top: 40%;
+  left: 30%;
+  animation: none;
+}
+.legal-page .hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+}
+.legal-page .page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(247, 148, 29, 0.1);
+  border: 1px solid rgba(247, 148, 29, 0.3);
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.legal-page .page-badge span {
+  font-size: 0.78rem;
+  color: #f7941d;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+}
+.legal-page .page-hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.legal-page .page-hero-title span {
+  color: #f7941d;
+}
+.legal-page .page-hero-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* breadcrumb */
+.legal-page .breadcrumb-bar {
+  background: #0f1923;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 14px 5%;
+}
+.legal-page .breadcrumb-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Lato', sans-serif;
+}
+.legal-page .breadcrumb-inner a {
+  color: #f7941d;
+  text-decoration: none;
+}
+.legal-page .breadcrumb-inner a:hover {
+  text-decoration: underline;
+}
+.legal-page .breadcrumb-inner .sep {
+  color: rgba(255, 255, 255, 0.2);
+}
+.legal-page .breadcrumb-inner .current {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* content layout */
+.legal-page .policy-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px 5% 80px;
+}
+.legal-page .policy-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e0e8f0;
+  padding: 44px 48px;
+  box-shadow: 0 4px 24px rgba(15, 25, 35, 0.07);
+}
+.legal-page .last-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f7ff;
+  border: 1px solid #cde0f5;
+  color: #1a4a8a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 28px;
+}
+.legal-page .policy-card h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0f1923;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f4f8;
+}
+.legal-page .policy-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a3a8f;
+  margin: 24px 0 10px;
+}
+.legal-page .policy-card p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.97rem;
+  color: #334455;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.legal-page .policy-card p:last-child {
+  margin-bottom: 0;
+}
+.legal-page .policy-section {
+  margin-bottom: 36px;
+}
+.legal-page .policy-section:last-child {
+  margin-bottom: 0;
+}
+.legal-page .sec-num {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f7941d;
+  color: #fff;
+  text-align: center;
+  line-height: 28px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-right: 10px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.legal-page .policy-card h3.numbered {
+  display: flex;
+  align-items: center;
+}
+.legal-page .policy-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 10px 0 14px;
+  padding: 0;
+}
+.legal-page .policy-card ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: #334455;
+  line-height: 1.65;
+  padding: 10px 14px;
+  background: #f7fafd;
+  border-radius: 8px;
+  border-left: 3px solid #f7941d;
+}
+.legal-page .policy-card ul li::before {
+  content: '›';
+  color: #f7941d;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.legal-page .info-box {
+  background: #f0f7ff;
+  border: 1px solid #cde0f5;
+  border-left: 4px solid #1a4a8a;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.legal-page .info-box p {
+  color: #1a3a6e;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.legal-page .contact-box {
+  background: linear-gradient(135deg, #0f1923, #162130);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.legal-page .contact-box h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.legal-page .contact-box p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.88rem;
+  margin: 0;
+}
+.legal-page .contact-box a.cb-btn {
+  background: #f7941d;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 11px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(247, 148, 29, 0.35);
+  transition: all 0.25s;
+}
+.legal-page .contact-box a.cb-btn:hover {
+  background: #e07010;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .legal-page .policy-card {
+    padding: 28px 22px;
+  }
+  .legal-page .page-hero-title {
+    font-size: 1.7rem;
+  }
+}

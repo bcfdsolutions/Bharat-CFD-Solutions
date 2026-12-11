@@ -1,0 +1,105 @@
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-display), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ivory: #f5f4f0;
+  --color-ivory-muted: #eceae3;
+  --color-navy: #172b3a;
+  --color-navy-deep: #0f1f2b;
+  --color-charcoal: #293b46;
+  --color-copper: #b66a42;
+  --color-copper-accessible: #a25832;
+  --color-copper-light: #e09268;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-manrope), ui-sans-serif,
+      system-ui, sans-serif;
+  }
+}
+
+/* Subtle architectural grid texture for engineering navy sections */
+.bcfd-arch-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+/* Floating WhatsApp Button for inner pages */
+.whatsapp-float {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+  border-radius: 9999px;
+  background-color: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media screen and (max-width: 480px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* Protect the unified site header from legacy.css global `nav` selectors on inner pages */
+@layer components {
+  .bcfd-site-header nav {
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .bcfd-site-header nav > * {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
