@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import BreadcrumbSchema from "../components/BreadcrumbSchema";
 import HomeHeader from "../components/home/HomeHeader";
-import HomeContactCta from "../components/home/HomeContactCta";
 import HomeFooter from "../components/home/HomeFooter";
 import AboutHero from "../components/about/AboutHero";
 import AboutPractice from "../components/about/AboutPractice";
 import AboutValues from "../components/about/AboutValues";
 import AboutWhyUs from "../components/about/AboutWhyUs";
+import AboutLocation from "../components/about/AboutLocation";
+import AboutCta from "../components/about/AboutCta";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
@@ -80,7 +81,8 @@ export default function AboutPage() {
         <AboutPractice />
         <AboutValues />
         <AboutWhyUs />
-        <HomeContactCta />
+        <AboutLocation />
+        <AboutCta />
       </main>
       <HomeFooter />
     </>
