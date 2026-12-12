@@ -5,6 +5,7 @@ import HomeFooter from "../components/home/HomeFooter";
 import ServicesHero from "../components/services/ServicesHero";
 import ServicesShowcase from "../components/services/ServicesShowcase";
 import ServicesDeliverables from "../components/services/ServicesDeliverables";
+import ServicesFaq, { servicesFaqs } from "../components/services/ServicesFaq";
 import ServicesCta from "../components/services/ServicesCta";
 import { engineeringServices } from "../components/services/servicesData";
 
@@ -12,9 +13,18 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "CFD Simulation & Fire Engineering Services | Bharat CFD Solutions",
+  title: "CFD Simulation & Fire Engineering Services | Bharat CFD",
   description:
     "CFD services: HVAC ventilation analysis, fire CFD simulation, smoke propagation, safe egress assessment, radiant heat analysis, and performance-based design.",
+  keywords: [
+    "CFD Simulation Services India",
+    "Fire Engineering Services",
+    "HVAC CFD Analysis",
+    "Smoke Propagation Simulation",
+    "Safe Egress ASET Analysis",
+    "Radiation Heat Flux CFD",
+    "Performance-Based Fire Engineering",
+  ],
   alternates: {
     canonical: "/services",
   },
@@ -77,6 +87,19 @@ export default function ServicesPage() {
     inLanguage: "en-IN",
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: servicesFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <BreadcrumbSchema
@@ -89,11 +112,16 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <HomeHeader />
       <main id="main-content">
         <ServicesHero />
         <ServicesShowcase />
         <ServicesDeliverables />
+        <ServicesFaq />
         <ServicesCta />
       </main>
       <HomeFooter />

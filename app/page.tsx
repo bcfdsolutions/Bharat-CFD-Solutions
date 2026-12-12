@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   title: "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD",
   description:
     "Bharat CFD Solutions offers Computational Fluid Dynamics services in India: CFD fire simulation, smoke ventilation, ASET & HVAC CFD analysis.",
+  keywords: [
+    "Computational Fluid Dynamics Services India",
+    "CFD Analysis Services",
+    "Fire Engineering Consultancy India",
+    "CFD Fire Simulation",
+    "HVAC CFD Analysis",
+    "Smoke Propagation Analysis",
+    "Fire Dynamics Simulator FDS",
+    "ASET Analysis",
+    "NBC 2016 Part 4 CFD",
+  ],
   alternates: {
     canonical: "/",
   },
@@ -49,29 +60,6 @@ export default function HomePage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "BHARAT CFD Solutions",
-        url: siteUrl,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}/images/logo.png`,
-          width: 648,
-          height: 637,
-        },
-        email: "info@bharatcfdsolution.com",
-        telephone: "+91 9122540666",
-        sameAs: ["https://www.linkedin.com/company/bharat-cfd-solution/"],
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "1701, Plumeria, 3/1, Rt Nagar, Richards Town",
-          addressLocality: "Bengaluru",
-          addressRegion: "Karnataka",
-          postalCode: "560005",
-          addressCountry: "IN",
-        },
-      },
       {
         "@type": "ProfessionalService",
         "@id": `${siteUrl}/#service`,
@@ -123,15 +111,6 @@ export default function HomePage() {
           "Performance-Based Fire Engineering",
         ],
         parentOrganization: {
-          "@id": `${siteUrl}/#organization`,
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        name: "BHARAT CFD Solutions",
-        url: siteUrl,
-        publisher: {
           "@id": `${siteUrl}/#organization`,
         },
       },

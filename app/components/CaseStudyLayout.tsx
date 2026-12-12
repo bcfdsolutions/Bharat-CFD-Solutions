@@ -275,6 +275,24 @@ export default function CaseStudyLayout({
                 </ul>
               </div>
 
+              {matchedCase?.relatedBlog && (
+                <div className="border border-[#172B3A]/14 bg-white p-6 shadow-[0_10px_30px_rgba(23,43,58,0.04)]">
+                  <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#9A502B] uppercase">
+                    Related Technical Guide · {matchedCase.relatedBlog.category}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold leading-snug text-[#172B3A]">
+                    {matchedCase.relatedBlog.title}
+                  </h3>
+                  <Link
+                    href={matchedCase.relatedBlog.href}
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#9A502B] uppercase transition-colors hover:text-[#172B3A]"
+                  >
+                    Read Deep-Dive Guide
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+
               {/* Card 3: Consultation CTA */}
               <div className="border border-[#172B3A] border-t-2 border-t-[#E39C74] bg-[#142636] p-6 text-white shadow-[0_14px_34px_rgba(23,43,58,0.12)]">
                 <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#E39C74] uppercase">

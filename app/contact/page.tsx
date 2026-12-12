@@ -10,9 +10,15 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Bharat CFD Solutions — Request CFD Engineering Consultation",
+  title: "Contact Bharat CFD Solutions | Request CFD Consultation",
   description:
     "Contact Bharat CFD Solutions in Bengaluru for CFD fire simulation, smoke ventilation, HVAC modelling, and performance-based engineering. Call +91 9122540666.",
+  keywords: [
+    "Contact Bharat CFD Solutions",
+    "Request CFD Engineering Quote India",
+    "Fire Simulation Consultation Bengaluru",
+    "HVAC CFD Consultancy India Contact",
+  ],
   alternates: {
     canonical: "/contact",
   },

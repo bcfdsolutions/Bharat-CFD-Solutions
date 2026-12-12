@@ -13,9 +13,16 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "About Us | Bharat CFD Solutions — Fire & HVAC CFD Consultancy India",
+  title: "About Bharat CFD Solutions | Fire & HVAC CFD Consultancy",
   description:
     "About Bharat CFD Solutions: Bengaluru engineering consultancy specializing in CFD simulation, fire engineering, smoke propagation, and HVAC studies.",
+  keywords: [
+    "About Bharat CFD Solutions",
+    "CFD Consultancy Bengaluru",
+    "Fire Engineering Consultants India",
+    "HVAC Simulation Specialists India",
+    "Performance-Based Fire Safety Consultancy",
+  ],
   alternates: {
     canonical: "/about",
   },

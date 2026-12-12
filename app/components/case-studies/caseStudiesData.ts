@@ -18,6 +18,11 @@ export interface CaseStudyItem {
     scenario: string;
     standardOrSystem: string;
   };
+  relatedBlog: {
+    href: string;
+    title: string;
+    category: string;
+  };
 }
 
 export const caseStudiesList: CaseStudyItem[] = [
@@ -44,6 +49,11 @@ export const caseStudiesList: CaseStudyItem[] = [
       scenario: "25% vs 50% Façade Opening",
       standardOrSystem: "High Fuel Load Train Fire",
     },
+    relatedBlog: {
+      href: "/blog/aset-vs-rset-fds-smoke-tenability-analysis-india",
+      title: "ASET vs RSET Analysis in FDS for Indian Metros & Atriums",
+      category: "ASET & Life Safety",
+    },
   },
   {
     id: "atrium",
@@ -66,6 +76,11 @@ export const caseStudiesList: CaseStudyItem[] = [
       tool: "NIST FDS",
       scenario: "2 Scenarios (With / Without)",
       standardOrSystem: "NFPA 92 · Fast-growth (t²)",
+    },
+    relatedBlog: {
+      href: "/blog/nbc-2016-part-4-cfd-smoke-control-approval-india",
+      title: "NBC 2016 Part 4 Smoke Control & CFD Approval Guide",
+      category: "NBC 2016 & Fire NOC",
     },
   },
   {
@@ -90,6 +105,11 @@ export const caseStudiesList: CaseStudyItem[] = [
       scenario: "Base Case vs Wind-Driven",
       standardOrSystem: "Roof-Mounted Smoke Vents",
     },
+    relatedBlog: {
+      href: "/blog/hvac-cfd-simulation-thermal-comfort-cleanroom-data-center-india",
+      title: "HVAC CFD Simulation Across India: Comfort, Data Centers & Cleanrooms",
+      category: "HVAC & Ventilation",
+    },
   },
   {
     id: "carpark",
@@ -112,6 +132,11 @@ export const caseStudiesList: CaseStudyItem[] = [
       tool: "NIST FDS",
       scenario: "Fast-Growth 4 MW Car Fire",
       standardOrSystem: "Jet Fans + Mechanical Extract",
+    },
+    relatedBlog: {
+      href: "/blog/ev-fire-smoke-control-cfd-basement-charging-india",
+      title: "EV Fire Smoke Control & Basement Charging CFD Simulation in India",
+      category: "EV Fire & Charging Safety",
     },
   },
 ];

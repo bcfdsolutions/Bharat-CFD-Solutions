@@ -12,9 +12,16 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "CFD Fire & Smoke Simulation Case Studies | Bharat CFD Solutions",
+  title: "CFD Fire & Smoke Simulation Case Studies | Bharat CFD",
   description:
     "FDS and CFD case studies: atrium smoke barriers, warehouse wind-driven ventilation, elevated metro station ASET assessment, and underground car park fire.",
+  keywords: [
+    "CFD Case Studies India",
+    "Atrium Smoke Control CFD",
+    "Warehouse Smoke Ventilation FDS",
+    "Elevated Metro Station ASET Study",
+    "Underground Car Park Fire Simulation",
+  ],
   alternates: {
     canonical: "/case-studies",
   },

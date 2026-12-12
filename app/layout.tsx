@@ -43,9 +43,29 @@ export const metadata: Metadata = {
   },
   description:
     "Bharat CFD Solutions delivers computational fluid dynamics services, CFD fire simulation, smoke ventilation analysis, and HVAC CFD analysis across India.",
+  keywords: [
+    "Computational Fluid Dynamics Services India",
+    "CFD Analysis Services India",
+    "Fire Engineering Consultancy India",
+    "FDS Smoke Simulation",
+    "HVAC CFD Modelling",
+    "Performance-Based Fire Design",
+    "Bharat CFD Solutions",
+  ],
   authors: [{ name: "BHARAT CFD Solutions", url: siteUrl }],
   creator: "BHARAT CFD Solutions",
   publisher: "BHARAT CFD Solutions",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
+  other: {
+    "geo.region": "IN-KA",
+    "geo.placename": "Bengaluru, India",
+    "geo.position": "13.00;77.60",
+    ICBM: "13.00, 77.60",
+  },
   verification: {
     google: "vt5FyAvyHJMljM1BS9yeV-FsEOAu5zNOpOkFYdhO9xk",
   },
@@ -91,12 +111,55 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const globalGraphSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "BHARAT CFD Solutions",
+        url: siteUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/images/logo.png`,
+          width: 648,
+          height: 637,
+        },
+        email: "info@bharatcfdsolution.com",
+        telephone: "+91 9122540666",
+        sameAs: ["https://www.linkedin.com/company/bharat-cfd-solution/"],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "1701, Plumeria, 3/1, Rt Nagar, Richards Town",
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          postalCode: "560005",
+          addressCountry: "IN",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: "BHARAT CFD Solutions",
+        url: siteUrl,
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${manrope.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[#F5F4F0] text-[#172B3A] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalGraphSchema) }}
+        />
         <ScrollReveal />
         {children}
       </body>
