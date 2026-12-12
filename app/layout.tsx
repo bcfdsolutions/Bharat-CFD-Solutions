@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   authors: [{ name: "BHARAT CFD Solutions", url: siteUrl }],
   creator: "BHARAT CFD Solutions",
   publisher: "BHARAT CFD Solutions",
+  verification: {
+    google: "vt5FyAvyHJMljM1BS9yeV-FsEOAu5zNOpOkFYdhO9xk",
+  },
   robots: {
     index: true,
     follow: true,
