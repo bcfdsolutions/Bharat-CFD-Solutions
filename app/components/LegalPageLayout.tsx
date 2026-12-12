@@ -26,7 +26,7 @@ export default function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className="legal-page">
+    <>
       {canonicalPath && (
         <BreadcrumbSchema
           items={[
@@ -36,6 +36,7 @@ export default function LegalPageLayout({
         />
       )}
       <Navbar />
+      <div className="legal-page bcfd-legacy-scope">
 
       {/* PAGE HERO */}
       <section id="page-hero">
@@ -87,6 +88,7 @@ export default function LegalPageLayout({
       </div>
 
       <Footer />
-    </div>
+      </div>
+    </>
   );
 }

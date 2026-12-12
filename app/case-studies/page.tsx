@@ -45,6 +45,7 @@ export default function CaseStudiesPage() {
         ]}
       />
       <Navbar />
+      <div className="bcfd-legacy-scope">
 
       {/* HERO */}
       <section
@@ -240,6 +241,7 @@ export default function CaseStudiesPage() {
       </section>
 
       <Footer />
+      </div>
     </>
   );
 }

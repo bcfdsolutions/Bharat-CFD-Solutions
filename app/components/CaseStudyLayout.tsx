@@ -31,7 +31,7 @@ export default function CaseStudyLayout({
   children,
 }: CaseStudyLayoutProps) {
   return (
-    <div className="case-study-page">
+    <>
       {canonicalPath && (
         <BreadcrumbSchema
           items={[
@@ -42,6 +42,7 @@ export default function CaseStudyLayout({
         />
       )}
       <Navbar />
+      <div className="case-study-page bcfd-legacy-scope">
 
       {/* ====== PAGE HERO ====== */}
       <div className="page-hero">
@@ -137,6 +138,7 @@ export default function CaseStudyLayout({
       </div>
 
       <Footer />
-    </div>
+      </div>
+    </>
   );
 }

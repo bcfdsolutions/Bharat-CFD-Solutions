@@ -44,6 +44,7 @@ export default function ContactPage() {
         ]}
       />
       <Navbar />
+      <div className="bcfd-legacy-scope">
 
       {/* HERO */}
       <section
@@ -107,6 +108,7 @@ export default function ContactPage() {
       </section>
 
       <Footer />
+      </div>
     </>
   );
 }

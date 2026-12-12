@@ -44,6 +44,7 @@ export default function ServicesPage() {
         ]}
       />
       <Navbar />
+      <div className="bcfd-legacy-scope">
 
       {/* SERVICES HERO */}
       <section
@@ -148,6 +149,7 @@ export default function ServicesPage() {
       </section>
 
       <Footer />
+      </div>
     </>
   );
 }

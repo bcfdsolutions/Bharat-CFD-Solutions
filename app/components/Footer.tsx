@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <>
+    <div className="bcfd-legacy-scope">
       <footer className="footer">
         <div className="footer-container">
           {/* Column 1 */}
@@ -172,6 +172,6 @@ export default function Footer() {
           </p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
