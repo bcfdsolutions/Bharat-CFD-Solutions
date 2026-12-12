@@ -1,11 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { buttonClasses } from "@/app/components/ui/button";
 import type { ContactApiResponse } from "@/types";
 
+const serviceOptions = [
+  "Ventilation Analysis",
+  "Fire Analysis",
+  "Smoke Propagation",
+  "Safe Egress Evacuation",
+  "Radiation Heat Analysis",
+  "Performance-Based Design",
+];
+
+const inputStyles =
+  "mt-2 w-full border border-[#172B3A]/18 bg-white px-4 py-3 text-sm text-[#172B3A] placeholder:text-[#687A86] transition-colors focus:border-[#924B27] focus:outline-none focus:ring-2 focus:ring-[#924B27]/15";
+
 export default function ContactForm() {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -33,12 +45,16 @@ export default function ContactForm() {
 
       if (res.ok && data.success) {
         setStatusMessage({ type: "success", text: data.message });
-        window.alert(data.message);
-        router.push("/");
+        setName("");
+        setEmail("");
+        setPhone("");
+        setServices("");
+        setMessage("");
       } else {
         setStatusMessage({
           type: "error",
-          text: data.message || "Error: Something went wrong! Please try again.",
+          text:
+            data.message || "Error: Something went wrong! Please try again.",
         });
       }
     } catch {
@@ -52,100 +68,185 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="contact-form reveal reveal-delay-1">
-      <div className="section-tag">Get In Touch</div>
-      <form onSubmit={handleSubmit} className="contact-form">
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="contact-name">Your Name</label>
+    <div className="border border-[#172B3A]/14 border-t-2 border-t-[#A25832] bg-[#FAF9F6] p-6 shadow-[0_14px_40px_rgba(23,43,58,0.05)] sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#172B3A]/12 pb-5">
+        <div>
+          <p className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#924B27] uppercase">
+            Project Consultation Brief
+          </p>
+          <h3 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-[#172B3A]">
+            Request an Engineering Proposal
+          </h3>
+        </div>
+        <span className="border border-[#172B3A]/12 bg-white px-3 py-1 font-mono text-[10px] font-bold tracking-[0.12em] text-[#475A66] uppercase">
+          CFD · FDS · HVAC
+        </span>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="contact-name"
+              className="block text-xs font-bold tracking-[0.06em] text-[#172B3A] uppercase"
+            >
+              Your Name <span className="text-[#924B27]">*</span>
+            </label>
             <input
               id="contact-name"
               type="text"
               name="name"
+              required
+              autoComplete="name"
               placeholder="Full Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className={inputStyles}
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="contact-email">Email Address</label>
+
+          <div>
+            <label
+              htmlFor="contact-email"
+              className="block text-xs font-bold tracking-[0.06em] text-[#172B3A] uppercase"
+            >
+              Email Address <span className="text-[#924B27]">*</span>
+            </label>
             <input
               id="contact-email"
               type="email"
               name="email"
+              required
+              autoComplete="email"
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className={inputStyles}
             />
           </div>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="contact-phone">Phone Number</label>
-          <input
-            id="contact-phone"
-            type="tel"
-            name="phone"
-            placeholder="Phone number"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="contact-phone"
+              className="block text-xs font-bold tracking-[0.06em] text-[#172B3A] uppercase"
+            >
+              Phone Number
+            </label>
+            <input
+              id="contact-phone"
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+              placeholder="+91 98765 43210"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={inputStyles}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="services"
+              className="block text-xs font-bold tracking-[0.06em] text-[#172B3A] uppercase"
+            >
+              Service Required
+            </label>
+            <select
+              name="services"
+              id="services"
+              value={services}
+              onChange={(e) => setServices(e.target.value)}
+              className={inputStyles}
+            >
+              <option value="">Select an engineering service…</option>
+              {serviceOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="services">Service Required</label>
-          <select
-            name="services"
-            id="services"
-            className="form-control"
-            value={services}
-            onChange={(e) => setServices(e.target.value)}
+        <div>
+          <label
+            htmlFor="contact-message"
+            className="block text-xs font-bold tracking-[0.06em] text-[#172B3A] uppercase"
           >
-            <option value="">Select a service...</option>
-            <option value="Ventilation Analysis">Ventilation Analysis</option>
-            <option value="Fire Analysis">Fire Analysis</option>
-            <option value="Smoke Propagation">Smoke Propagation</option>
-            <option value="Safe Egress Evacuation">Safe Egress Evacuation</option>
-            <option value="Radiation Heat Analysis">
-              Radiation Heat Analysis
-            </option>
-            <option value="Performance-Based Design">
-              Performance-Based Design
-            </option>
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="contact-message">Project Details</label>
+            Project Scope &amp; Requirements
+          </label>
           <textarea
             id="contact-message"
             name="message"
-            placeholder="Describe your project and requirements…"
+            rows={5}
+            placeholder="Share building type (atrium, metro station, warehouse, basement), target standard (NBC, NFPA, ASHRAE), or simulation questions…"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            className={`${inputStyles} min-h-[132px] resize-y`}
           />
         </div>
 
         {statusMessage && (
-          <p
+          <div
             role="status"
-            style={{
-              color: statusMessage.type === "success" ? "#4cd576" : "#ff5567",
-              fontSize: "0.9rem",
-            }}
+            aria-live="polite"
+            className={`flex items-start gap-3 border p-4 text-sm ${
+              statusMessage.type === "success"
+                ? "border-emerald-700/25 bg-emerald-50 text-emerald-950"
+                : "border-red-700/25 bg-red-50 text-red-950"
+            }`}
           >
-            {statusMessage.text}
-          </p>
+            {statusMessage.type === "success" ? (
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
+            ) : (
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0 text-red-700"
+                aria-hidden="true"
+              />
+            )}
+            <p className="leading-relaxed">{statusMessage.text}</p>
+          </div>
         )}
 
-        <button
-          type="submit"
-          className="btn-submit"
-          name="submit"
-          disabled={submitting}
-        >
-          {submitting ? "Sending..." : "Send Enquiry →"}
-        </button>
+        <div className="flex flex-col justify-between gap-4 border-t border-[#172B3A]/10 pt-5 sm:flex-row sm:items-center">
+          <p className="text-xs text-[#475A66]">
+            Direct enquiries also welcome at{" "}
+            <a
+              href="mailto:info@bharatcfdsolution.com"
+              className="font-semibold text-[#172B3A] underline decoration-[#924B27]/50 underline-offset-4 hover:text-[#924B27]"
+            >
+              info@bharatcfdsolution.com
+            </a>
+          </p>
+
+          <button
+            type="submit"
+            name="submit"
+            disabled={submitting}
+            className={buttonClasses({
+              variant: "copper",
+              size: "lg",
+              className: "w-full shrink-0 sm:w-auto",
+            })}
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Sending Enquiry…
+              </>
+            ) : (
+              <>
+                Send Enquiry
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
       </form>
     </div>
   );
