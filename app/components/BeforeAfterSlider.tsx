@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowLeftRight, GitCompareArrows } from "lucide-react";
 
 interface PaneConfig {
   imageSrc: string;
@@ -61,19 +63,51 @@ export default function BeforeAfterSlider({
     };
   }, [dragging, updatePosition]);
 
-  const badgeStyle = (variant: "good" | "bad") =>
+  const badgeClasses = (variant: "good" | "bad") =>
     variant === "good"
-      ? { background: "rgba(26,122,68,0.9)", color: "#7effc2" }
-      : { background: "rgba(180,50,20,0.9)", color: "#ffb49a" };
+      ? "bg-emerald-900/92 text-emerald-100 border border-emerald-400/40"
+      : "bg-rose-900/92 text-rose-100 border border-rose-400/40";
 
   return (
-    <div className="compare-card">
-      <div className="compare-card-header">
-        <h3>CFD Simulation Comparison</h3>
-        <span className="compare-badge">{headerBadge}</span>
+    <div className="overflow-hidden border border-[#172B3A]/14 bg-white shadow-[0_14px_38px_rgba(23,43,58,0.06)]">
+      {/* Header Bar + Quick Comparison Preset Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#142636] px-5 py-4 text-white sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center border border-[#E39C74]/40 bg-[#1D3549] text-[#E39C74]">
+            <GitCompareArrows className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="text-sm font-semibold text-white sm:text-base">
+              CFD Simulation Comparison
+            </h3>
+            <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#E39C74] uppercase">
+              {headerBadge}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { label: "Left 100%", val: 98 },
+            { label: "50 / 50", val: 50 },
+            { label: "Right 100%", val: 2 },
+          ].map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => {
+                setPercent(preset.val);
+                setHintVisible(false);
+              }}
+              className="min-h-[34px] border border-white/18 bg-[#1D3549] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#E2E9EE] transition-colors hover:border-[#E39C74] hover:text-white"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Drag-to-reveal comparison slider */}
+      {/* Interactive 16:9 True-Color FDS Calibration Canvas */}
       <div
         ref={sliderRef}
         onMouseDown={(e) => {
@@ -86,181 +120,121 @@ export default function BeforeAfterSlider({
           setHintVisible(false);
           if (e.touches[0]) updatePosition(e.touches[0].clientX);
         }}
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "320px",
-          overflow: "hidden",
-          cursor: "ew-resize",
-          userSelect: "none",
-          background: "#0d1b2a",
+        role="slider"
+        aria-label="Compare FDS simulation before and after scenarios"
+        aria-valuemin={2}
+        aria-valuemax={98}
+        aria-valuenow={Math.round(percent)}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") {
+            setHintVisible(false);
+            setPercent((p) => Math.max(2, p - 5));
+          } else if (e.key === "ArrowRight") {
+            setHintVisible(false);
+            setPercent((p) => Math.min(98, p + 5));
+          }
         }}
+        className="relative aspect-[16/9] w-full cursor-ew-resize select-none overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#924B27]"
       >
-        {/* RIGHT / AFTER (full width, bottom layer) */}
-        <div style={{ position: "absolute", inset: 0 }}>
-          <img
+        {/* RIGHT / AFTER LAYER */}
+        <div className="absolute inset-0 bg-white">
+          <Image
             src={rightPane.imageSrc}
             alt={rightPane.imageAlt}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              display: "block",
-              filter: rightPane.imageFilter,
-            }}
+            fill
+            sizes="(max-width: 1024px) 100vw, 800px"
+            className="object-contain p-3 sm:p-4"
           />
-          <div
-            style={{
-              position: "absolute",
-              top: "12px",
-              right: "14px",
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: "1.5px",
-              textTransform: "uppercase",
-              padding: "4px 12px",
-              borderRadius: "20px",
-              ...badgeStyle(rightPane.badgeVariant),
-            }}
+          <span
+            className={`absolute right-3 top-3 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.12em] uppercase ${badgeClasses(
+              rightPane.badgeVariant
+            )}`}
           >
             {rightPane.badgeText}
-          </div>
+          </span>
         </div>
 
-        {/* LEFT / BEFORE (clipped, top layer) */}
+        {/* LEFT / BEFORE LAYER (CLIPPED WITH CLIP-PATH SO IMAGE COORDINATES STAY EXACTLY ALIGNED!) */}
         <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: `${percent}%`,
-            overflow: "hidden",
-          }}
+          className="absolute inset-0 bg-white"
+          style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
         >
-          <img
+          <Image
             src={leftPane.imageSrc}
             alt={leftPane.imageAlt}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              display: "block",
-              filter: leftPane.imageFilter,
-            }}
+            fill
+            sizes="(max-width: 1024px) 100vw, 800px"
+            className="object-contain p-3 sm:p-4"
           />
-          <div
-            style={{
-              position: "absolute",
-              top: "12px",
-              left: "14px",
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: "1.5px",
-              textTransform: "uppercase",
-              padding: "4px 12px",
-              borderRadius: "20px",
-              ...badgeStyle(leftPane.badgeVariant),
-            }}
+          <span
+            className={`absolute left-3 top-3 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.12em] uppercase ${badgeClasses(
+              leftPane.badgeVariant
+            )}`}
           >
             {leftPane.badgeText}
-          </div>
+          </span>
         </div>
 
-        {/* Divider line */}
+        {/* Center Divider Line */}
         <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${percent}%`,
-            width: "3px",
-            background: "white",
-            transform: "translateX(-50%)",
-            pointerEvents: "none",
-            zIndex: 10,
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#172B3A] shadow-[0_0_8px_rgba(255,255,255,0.9)]"
+          style={{ left: `${percent}%` }}
         />
 
-        {/* Handle */}
+        {/* Drag Handle */}
         <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: `${percent}%`,
-            transform: "translate(-50%,-50%)",
-            zIndex: 11,
-            width: "44px",
-            height: "44px",
-            borderRadius: "50%",
-            background: "#e8670a",
-            border: "3px solid white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#A25832] text-white shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+          style={{ left: `${percent}%` }}
         >
-          <svg
-            viewBox="0 0 24 24"
-            style={{
-              width: "18px",
-              height: "18px",
-              fill: "none",
-              stroke: "white",
-              strokeWidth: 2,
-              strokeLinecap: "round",
-              strokeLinejoin: "round",
-            }}
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <polyline points="8,5 3,12 8,19" />
-            <polyline points="16,5 21,12 16,19" />
-          </svg>
+          <ArrowLeftRight className="h-4 w-4" />
         </div>
 
-        {/* Hint */}
         {hintVisible && (
-          <div
-            style={{
-              position: "absolute",
-              bottom: "12px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              background: "rgba(0,0,0,0.65)",
-              color: "rgba(255,255,255,0.9)",
-              fontSize: "11px",
-              fontWeight: 600,
-              padding: "4px 14px",
-              borderRadius: "20px",
-              whiteSpace: "nowrap",
-              pointerEvents: "none",
-              letterSpacing: "0.5px",
-            }}
-          >
-            &larr; Drag to compare &rarr;
+          <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 bg-[#142636]/88 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-white uppercase">
+            ← Drag slider to compare →
           </div>
         )}
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          borderTop: "1px solid var(--gray-mid)",
-        }}
-      >
+      {/* Technical Takeaways Grid */}
+      <div className="grid grid-cols-1 border-t border-[#172B3A]/12 md:grid-cols-2">
         <div
-          className={`compare-info ${leftPane.infoVariant}`}
-          style={{ borderRight: "1px solid var(--gray-mid)" }}
+          className={`border-b border-[#172B3A]/10 bg-[#FAF9F6] p-5 md:border-b-0 md:border-r ${
+            leftPane.infoVariant === "good"
+              ? "border-l-4 border-l-emerald-700"
+              : "border-l-4 border-l-rose-700"
+          }`}
         >
-          <h4>{leftPane.infoTitle}</h4>
-          <p>{leftPane.infoDescription}</p>
+          <h4 className="text-sm font-bold text-[#172B3A]">
+            {leftPane.infoTitle}
+          </h4>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#475A66]">
+            {leftPane.infoDescription}
+          </p>
         </div>
-        <div className={`compare-info ${rightPane.infoVariant}`}>
-          <h4>{rightPane.infoTitle}</h4>
-          <p>{rightPane.infoDescription}</p>
+
+        <div
+          className={`bg-[#FAF9F6] p-5 ${
+            rightPane.infoVariant === "good"
+              ? "border-l-4 border-l-emerald-700"
+              : "border-l-4 border-l-rose-700"
+          }`}
+        >
+          <h4 className="text-sm font-bold text-[#172B3A]">
+            {rightPane.infoTitle}
+          </h4>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#475A66]">
+            {rightPane.infoDescription}
+          </p>
         </div>
       </div>
-      <div className="compare-divider">{footerText}</div>
+
+      <div className="border-t border-[#172B3A]/10 bg-[#F5F4F0] px-5 py-3 font-mono text-[10px] font-bold tracking-[0.12em] text-[#475A66] uppercase sm:px-6">
+        {footerText}
+      </div>
     </div>
   );
 }

@@ -231,23 +231,24 @@ export default function MetroStationCaseStudyPage() {
             <div className="case-card-body">
               <ul className="case-obs">
                 <li>
-                  <span className="ci">🔴</span> Rapid smoke accumulation on
-                  platform
+                  <span className="ci h-2.5 w-2.5 bg-rose-700" aria-hidden="true" />
+                  <span>Rapid smoke accumulation on platform</span>
                 </li>
                 <li>
-                  <span className="ci">🔴</span> Reduced buoyancy — limited vent
-                  area
+                  <span className="ci h-2.5 w-2.5 bg-rose-700" aria-hidden="true" />
+                  <span>Reduced buoyancy — limited vent area</span>
                 </li>
                 <li>
-                  <span className="ci">🔴</span> Early smoke layer descent
+                  <span className="ci h-2.5 w-2.5 bg-rose-700" aria-hidden="true" />
+                  <span>Early smoke layer descent</span>
                 </li>
                 <li>
-                  <span className="ci">🔴</span> Impaired visibility on
-                  evacuation routes
+                  <span className="ci h-2.5 w-2.5 bg-rose-700" aria-hidden="true" />
+                  <span>Impaired visibility on evacuation routes</span>
                 </li>
                 <li>
-                  <span className="ci">🔴</span> Lower ASET — higher life safety
-                  risk
+                  <span className="ci h-2.5 w-2.5 bg-rose-700" aria-hidden="true" />
+                  <span>Lower ASET — higher life safety risk</span>
                 </li>
               </ul>
             </div>
@@ -260,23 +261,24 @@ export default function MetroStationCaseStudyPage() {
             <div className="case-card-body">
               <ul className="case-obs">
                 <li>
-                  <span className="ci">🟢</span> Enhanced smoke stratification
+                  <span className="ci h-2.5 w-2.5 bg-emerald-700" aria-hidden="true" />
+                  <span>Enhanced smoke stratification</span>
                 </li>
                 <li>
-                  <span className="ci">🟢</span> Effective natural smoke
-                  ventilation
+                  <span className="ci h-2.5 w-2.5 bg-emerald-700" aria-hidden="true" />
+                  <span>Effective natural smoke ventilation</span>
                 </li>
                 <li>
-                  <span className="ci">🟢</span> Significant delay in layer
-                  descent
+                  <span className="ci h-2.5 w-2.5 bg-emerald-700" aria-hidden="true" />
+                  <span>Significant delay in layer descent</span>
                 </li>
                 <li>
-                  <span className="ci">🟢</span> Improved visibility — clear
-                  egress routes
+                  <span className="ci h-2.5 w-2.5 bg-emerald-700" aria-hidden="true" />
+                  <span>Improved visibility — clear egress routes</span>
                 </li>
                 <li>
-                  <span className="ci">🟢</span> Substantial ASET increase —
-                  safer evacuation
+                  <span className="ci h-2.5 w-2.5 bg-emerald-700" aria-hidden="true" />
+                  <span>Substantial ASET increase — safer evacuation</span>
                 </li>
               </ul>
             </div>

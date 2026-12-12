@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Film, Pause, Play, RotateCcw } from "lucide-react";
 
 interface SimulationVideoPlayerProps {
   headerTitle: string;
@@ -18,12 +19,11 @@ export default function SimulationVideoPlayer({
   headerTitle,
   videoSrc,
   overlayLabel,
-  overlayGradient = "linear-gradient(135deg,#0d1b2a 0%,#1a2e42 100%)",
   svgVariant = "standard",
-  strokeColor = "#e8670a",
+  strokeColor = "#E39C74",
   infoTitle,
   tags,
-  initialDuration = "3:42",
+  initialDuration = "0:00",
 }: SimulationVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -53,11 +53,20 @@ export default function SimulationVideoPlayer({
     }
   };
 
+  const handleRestart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+    setPaused(false);
+  };
+
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (!video) return;
     const remaining = video.duration - video.currentTime;
-    if (!Number.isNaN(remaining)) {
+    if (!Number.isNaN(remaining) && remaining >= 0) {
       const m = Math.floor(remaining / 60);
       const s = Math.floor(remaining % 60);
       setDurationText(`${m}:${s < 10 ? "0" : ""}${s}`);
@@ -66,216 +75,153 @@ export default function SimulationVideoPlayer({
 
   const handleError = () => {
     setStarted(false);
-    setDurationText("Error loading");
+    setDurationText("Unavailable");
   };
 
   return (
-    <div className="video-card">
-      <div className="video-card-header">
-        <div className="video-icon-wrap">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 5v14l11-7z" />
-          </svg>
+    <div className="overflow-hidden border border-[#172B3A]/14 bg-white shadow-[0_12px_32px_rgba(23,43,58,0.05)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[#172B3A]/10 bg-[#142636] px-5 py-3.5 text-white sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center border border-[#E39C74]/40 bg-[#1D3549] text-[#E39C74]">
+            <Film className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <h3 className="text-sm font-semibold text-white sm:text-base">
+            {headerTitle}
+          </h3>
         </div>
-        <h3>{headerTitle}</h3>
+        <span className="hidden font-mono text-[10px] font-bold tracking-[0.12em] text-[#E39C74] uppercase sm:inline">
+          FDS · SMOKEVIEW MP4
+        </span>
       </div>
 
-      <div className="video-thumb">
+      {/* 16:9 Architectural Simulation Viewport */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0F1F2B]">
         <video
           ref={videoRef}
           src={videoSrc}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            display: started ? "block" : "none",
-          }}
+          preload="metadata"
+          className={`absolute inset-0 h-full w-full object-contain bg-[#0F1F2B] ${
+            started ? "block" : "hidden"
+          }`}
           playsInline
           muted
           loop
+          onLoadedMetadata={() => {
+            const v = videoRef.current;
+            if (v && !Number.isNaN(v.duration)) {
+              const m = Math.floor(v.duration / 60);
+              const s = Math.floor(v.duration % 60);
+              setDurationText(`${m}:${s < 10 ? "0" : ""}${s}`);
+            }
+          }}
           onTimeUpdate={handleTimeUpdate}
           onError={handleError}
         />
 
-        {/* Poster / overlay shown before play */}
+        {/* Architectural Poster Overlay */}
         {!started && (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: overlayGradient,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <div className="video-bg-pattern" />
+          <div className="bcfd-arch-grid absolute inset-0 flex flex-col items-center justify-center bg-[#10202C] p-6">
             {svgVariant === "metro" ? (
               <svg
                 viewBox="0 0 600 200"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{
-                  opacity: 0.3,
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
               >
                 <path
                   d="M0,150 Q100,50 200,130 Q300,210 400,80 Q500,0 600,100"
                   stroke={strokeColor}
                   strokeWidth="2"
                   fill="none"
-                  opacity="0.7"
                 />
                 <path
                   d="M0,170 Q150,90 300,150 Q450,220 600,120"
-                  stroke={strokeColor}
+                  stroke="#7FB3D5"
                   strokeWidth="1.2"
                   fill="none"
-                  opacity="0.4"
                 />
-                <rect
-                  x="220"
-                  y="20"
-                  width="160"
-                  height="160"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.15)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="300"
-                  y="112"
-                  textAnchor="middle"
-                  fontSize="11"
-                  fill="rgba(255,255,255,0.35)"
-                  fontFamily="sans-serif"
-                >
-                  {overlayLabel}
-                </text>
               </svg>
             ) : (
               <svg
                 viewBox="0 0 600 200"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{
-                  opacity: 0.35,
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
               >
                 <path
                   d="M0,100 Q150,40 300,100 Q450,160 600,100"
                   stroke={strokeColor}
                   strokeWidth="1.5"
                   fill="none"
-                  opacity="0.6"
                 />
                 <path
-                  d="M0,80 Q150,20 300,80 Q450,140 600,80"
-                  stroke={strokeColor}
-                  strokeWidth="1"
-                  fill="none"
-                  opacity="0.4"
-                />
-                <path
-                  d="M0,120 Q150,60 300,120 Q450,180 600,120"
-                  stroke={strokeColor}
-                  strokeWidth="1"
-                  fill="none"
-                  opacity="0.4"
-                />
-                <path
-                  d="M0,60 Q150,100 300,60 Q450,20 600,60"
-                  stroke="rgba(255,255,255,0.3)"
-                  strokeWidth="0.8"
+                  d="M0,130 Q150,70 300,130 Q450,190 600,130"
+                  stroke="#7FB3D5"
+                  strokeWidth="1.2"
                   fill="none"
                 />
-                <path
-                  d="M0,140 Q150,100 300,140 Q450,180 600,140"
-                  stroke="rgba(255,255,255,0.3)"
-                  strokeWidth="0.8"
-                  fill="none"
-                />
-                <rect
-                  x="220"
-                  y="20"
-                  width="160"
-                  height="160"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.2)"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="300"
-                  y="110"
-                  textAnchor="middle"
-                  fontSize="11"
-                  fill="rgba(255,255,255,0.4)"
-                  fontFamily="sans-serif"
-                >
-                  {overlayLabel}
-                </text>
               </svg>
             )}
 
-            <div className="play-btn" onClick={handleStart}>
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </div>
+            <span className="relative z-10 mb-4 border border-white/18 bg-[#172B3A]/90 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-[#E39C74] uppercase">
+              {overlayLabel} · TRANSIENT SIMULATION
+            </span>
+
+            <button
+              type="button"
+              onClick={handleStart}
+              aria-label={`Play ${headerTitle}`}
+              className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/40 bg-[#A25832] text-white shadow-[0_12px_30px_rgba(0,0,0,0.4)] transition-transform duration-200 hover:scale-105 hover:bg-[#8E4B29] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E39C74]"
+            >
+              <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+            </button>
+
+            <span className="relative z-10 mt-3 text-xs font-medium text-[#CBD5DD]">
+              Click to stream transient CFD animation
+            </span>
           </div>
         )}
 
-        {/* Pause button shown while playing */}
+        {/* Playback Controls */}
         {started && (
-          <div
-            onClick={handleTogglePause}
-            style={{
-              position: "absolute",
-              bottom: "10px",
-              right: "48px",
-              zIndex: 5,
-              background: "rgba(0,0,0,0.55)",
-              borderRadius: "5px",
-              padding: "4px 10px",
-              cursor: "pointer",
-            }}
-          >
-            {paused ? (
-              <svg
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ width: "14px", height: "14px", fill: "white", verticalAlign: "middle" }}
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ width: "14px", height: "14px", fill: "white", verticalAlign: "middle" }}
-              >
-                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-              </svg>
-            )}
+          <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleTogglePause}
+              aria-label={paused ? "Resume video" : "Pause video"}
+              className="inline-flex h-9 w-9 items-center justify-center border border-white/25 bg-[#10202C]/85 text-white transition-colors hover:border-[#E39C74]"
+            >
+              {paused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleRestart}
+              aria-label="Restart video"
+              className="inline-flex h-9 w-9 items-center justify-center border border-white/25 bg-[#10202C]/85 text-white transition-colors hover:border-[#E39C74]"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         )}
 
-        <div className="video-duration">{durationText}</div>
+        <div className="pointer-events-none absolute bottom-3 right-3 z-20 border border-white/20 bg-[#10202C]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
+          {durationText}
+        </div>
       </div>
 
-      <div className="video-info">
-        <h4>{infoTitle}</h4>
-        <div className="video-tags">
+      {/* Caption & Tags */}
+      <div className="flex flex-col justify-between gap-4 border-t border-[#172B3A]/10 bg-[#FAF9F6] p-5 sm:flex-row sm:items-center sm:px-6">
+        <h4 className="text-sm font-semibold text-[#172B3A] sm:text-base">
+          {infoTitle}
+        </h4>
+        <div className="flex flex-wrap gap-1.5 sm:shrink-0">
           {tags.map((tag) => (
-            <span className="video-tag" key={tag}>
+            <span
+              className="border border-[#172B3A]/14 bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#293B46]"
+              key={tag}
+            >
               {tag}
             </span>
           ))}

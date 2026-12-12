@@ -102,4 +102,375 @@
     margin-left: 0;
     margin-right: 0;
   }
+
+  /* Editorial readability and visual system for redesigned Case Study detail pages */
+  .bcfd-case-prose .article-section {
+    background: #ffffff;
+    border: 1px solid rgba(23, 43, 58, 0.12);
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(23, 43, 58, 0.04);
+  }
+
+  @media (min-width: 640px) {
+    .bcfd-case-prose .article-section {
+      padding: 2.75rem 3rem;
+    }
+  }
+
+  .bcfd-case-prose .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #924b27;
+    margin-bottom: 0.65rem;
+  }
+
+  .bcfd-case-prose .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 1px;
+    background: #924b27;
+  }
+
+  .bcfd-case-prose .article-section h2 {
+    font-family: var(--font-display), var(--font-manrope), sans-serif;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #172b3a;
+    margin-bottom: 1rem;
+  }
+
+  .bcfd-case-prose .article-section p {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: #364957;
+    max-width: 68ch;
+  }
+
+  .bcfd-case-prose .article-section p + p {
+    margin-top: 1rem;
+  }
+
+  .bcfd-case-prose .article-section strong {
+    color: #172b3a;
+    font-weight: 700;
+  }
+
+  .bcfd-case-prose .divider {
+    border: 0;
+    border-top: 1px solid rgba(23, 43, 58, 0.11);
+    margin: 2.25rem 0;
+  }
+
+  .bcfd-case-prose .outcome-list,
+  .bcfd-case-prose .bullet-list {
+    list-style: none;
+    margin-top: 1.15rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .bcfd-case-prose .outcome-list li,
+  .bcfd-case-prose .bullet-list li {
+    position: relative;
+    background: #faf9f6;
+    border: 1px solid rgba(23, 43, 58, 0.1);
+    border-left: 3px solid #a25832;
+    padding: 0.85rem 1.1rem 0.85rem 2.25rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #172b3a;
+  }
+
+  .bcfd-case-prose .outcome-list li::before,
+  .bcfd-case-prose .bullet-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.95rem;
+    top: 1.25rem;
+    width: 6px;
+    height: 6px;
+    background: #924b27;
+  }
+
+  .bcfd-case-prose .insight-box {
+    margin-top: 2.25rem;
+    background: #142636;
+    color: #e2e9ee;
+    border-left: 4px solid #e39c74;
+    padding: 1.75rem 2rem;
+  }
+
+  .bcfd-case-prose .insight-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e39c74;
+    margin-bottom: 0.65rem;
+  }
+
+  .bcfd-case-prose .insight-box p {
+    color: #dce4ea;
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .bcfd-case-prose .insight-box em {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-style: normal;
+    font-family: var(--font-display), var(--font-manrope), sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  /* Side-by-side scenario comparison cards inside Metro article */
+  .bcfd-case-prose .case-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .bcfd-case-prose .case-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .bcfd-case-prose .case-card {
+    border: 1px solid rgba(23, 43, 58, 0.14);
+    background: #faf9f6;
+  }
+
+  .bcfd-case-prose .case-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(23, 43, 58, 0.1);
+    background: #ffffff;
+  }
+
+  .bcfd-case-prose .case-card-head.bad {
+    border-top: 3px solid #b44b2a;
+  }
+
+  .bcfd-case-prose .case-card-head.good {
+    border-top: 3px solid #1e7a52;
+  }
+
+  .bcfd-case-prose .case-card-head h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #172b3a;
+  }
+
+  .bcfd-case-prose .case-pct {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .bcfd-case-prose .case-pct.bad {
+    background: rgba(180, 75, 42, 0.1);
+    color: #9e391b;
+  }
+
+  .bcfd-case-prose .case-pct.good {
+    background: rgba(30, 122, 82, 0.12);
+    color: #155c3d;
+  }
+
+  .bcfd-case-prose .case-card-body {
+    padding: 1.25rem;
+  }
+
+  .bcfd-case-prose .case-obs {
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .bcfd-case-prose .case-obs li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #293b46;
+  }
+
+  /* Key findings grid inside Metro article */
+  .bcfd-case-prose .findings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .bcfd-case-prose .findings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .bcfd-case-prose .finding-card {
+    border: 1px solid rgba(23, 43, 58, 0.12);
+    border-top: 2px solid #a25832;
+    background: #faf9f6;
+    padding: 1.35rem;
+  }
+
+  .bcfd-case-prose .finding-card h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #172b3a;
+    margin-bottom: 0.5rem;
+  }
+
+  .bcfd-case-prose .finding-card p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #475a66;
+  }
+
+  /* Single simulation result card (used in Underground Car Park detail) */
+  .bcfd-case-prose .compare-card {
+    border: 1px solid rgba(23, 43, 58, 0.14);
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(23, 43, 58, 0.05);
+  }
+
+  .bcfd-case-prose .compare-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #142636;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+  }
+
+  .bcfd-case-prose .compare-card-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .bcfd-case-prose .compare-badge {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e39c74;
+    border: 1px solid rgba(227, 156, 116, 0.4);
+    padding: 0.28rem 0.65rem;
+  }
+
+  .bcfd-case-prose .simulation-image {
+    padding: 1rem;
+    background: #ffffff;
+  }
+
+  .bcfd-case-prose .compare-info {
+    padding: 1.35rem 1.5rem;
+    border-top: 1px solid rgba(23, 43, 58, 0.1);
+    background: #faf9f6;
+  }
+
+  .bcfd-case-prose .compare-info.good {
+    border-left: 3px solid #1e7a52;
+  }
+
+  .bcfd-case-prose .compare-info h4 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #172b3a;
+    margin-bottom: 0.35rem;
+  }
+
+  .bcfd-case-prose .compare-info p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #475a66;
+  }
+
+  .bcfd-case-prose .compare-divider {
+    background: #f5f4f0;
+    border-top: 1px solid rgba(23, 43, 58, 0.1);
+    padding: 0.7rem 1.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #475a66;
+  }
+
+  .bcfd-case-prose .param-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 1.5rem;
+    border: 1px solid rgba(23, 43, 58, 0.14);
+    font-size: 0.92rem;
+  }
+
+  .bcfd-case-prose .param-table thead th {
+    background: #142636;
+    color: #ffffff;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.85rem 1.15rem;
+  }
+
+  .bcfd-case-prose .param-table tbody tr {
+    border-top: 1px solid rgba(23, 43, 58, 0.1);
+  }
+
+  .bcfd-case-prose .param-table tbody tr:nth-child(even) {
+    background: #faf9f6;
+  }
+
+  .bcfd-case-prose .param-table tbody td {
+    padding: 0.85rem 1.15rem;
+    color: #364957;
+    vertical-align: top;
+  }
+
+  .bcfd-case-prose .param-table tbody td:first-child {
+    font-weight: 700;
+    color: #172b3a;
+    width: 36%;
+  }
+
+  .bcfd-case-prose .ci {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
 }
