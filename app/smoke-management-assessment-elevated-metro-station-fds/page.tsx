@@ -3,10 +3,9 @@ import CaseStudyLayout from "../components/CaseStudyLayout";
 import SimulationVideoPlayer from "../components/SimulationVideoPlayer";
 
 export const metadata: Metadata = {
-  title:
-    "Metro Station Smoke Management Case Study | FDS CFD Fire Life Safety | BHARAT CFD Solutions",
+  title: "Elevated Metro Station FDS Smoke Study | Bharat CFD Solutions",
   description:
-    "Explore our FDS-based CFD case study evaluating smoke management and Available Safe Egress Time (ASET) for an elevated metro station platform. Comparison of 25% vs 50% facade opening configurations for optimal fire life safety.",
+    "FDS smoke management and ASET analysis for an elevated metro station platform comparing 25% vs 50% facade openings for safe evacuation.",
   keywords:
     "Metro Station Smoke Management, FDS Simulation, Fire CFD Case Study, Elevated Metro Station Fire Safety, ASET Analysis, Facade Opening Smoke Control, Fire Dynamics Simulator, Smoke Propagation Metro, CFD Fire Life Safety, Natural Ventilation Fire, BHARAT CFD Solutions",
   alternates: {
@@ -14,10 +13,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    title:
-      "Metro Station Smoke Management Case Study | FDS CFD | BHARAT CFD Solutions",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
+    title: "Elevated Metro Station FDS Smoke Study | Bharat CFD Solutions",
     description:
-      "FDS-based CFD simulation evaluating smoke movement, tenability, and ASET for an elevated metro station. Comparison of 25% vs 50% facade opening configurations for fire life safety.",
+      "FDS CFD study evaluating smoke clearance, tenability, and ASET across 25% vs 50% facade opening configurations on a metro platform.",
     url: "/smoke-management-assessment-elevated-metro-station-fds",
     images: [
       {

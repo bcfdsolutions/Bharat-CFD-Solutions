@@ -4,10 +4,9 @@ import CaseStudyLayout from "../components/CaseStudyLayout";
 import SimulationVideoPlayer from "../components/SimulationVideoPlayer";
 
 export const metadata: Metadata = {
-  title:
-    "Underground Car Park Fire Simulation Case Study | Smoke Control CFD | BHARAT CFD Solutions",
+  title: "Underground Car Park Fire CFD Case Study | Bharat CFD Solutions",
   description:
-    "Explore our Underground Car Park Fire Simulation case study — FDS-based CFD analysis evaluating smoke spread, jet fan performance, visibility during evacuation, and mechanical smoke extraction under a credible car fire scenario.",
+    "FDS CFD fire simulation for an underground car park evaluating jet fan airflow, visibility contours, and mechanical smoke extraction.",
   keywords:
     "Underground Car Park Fire Simulation, Car Park Smoke Control, CFD Car Park, FDS Fire Simulation, Jet Fan CFD, Mechanical Smoke Extraction, Car Park Ventilation, Fire Safety Engineering, Performance-Based Fire Design, Smoke Propagation CFD, BHARAT CFD Solutions",
   alternates: {
@@ -15,10 +14,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    title:
-      "Underground Car Park Fire Simulation Case Study | Smoke Control CFD",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
+    title: "Underground Car Park Fire CFD Case Study | Bharat CFD Solutions",
     description:
-      "FDS-based CFD fire simulation for an underground car park evaluating smoke spread, jet fan effectiveness, visibility contours, and mechanical smoke extraction under a credible fast-growth car fire scenario.",
+      "FDS-based CFD simulation evaluating jet fan airflow, smoke spread, and evacuation visibility under a credible car fire scenario.",
     url: "/underground-carpark-fire-simulation",
     images: [
       {

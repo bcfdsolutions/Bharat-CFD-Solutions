@@ -21,6 +21,7 @@ const navItems = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -31,6 +32,9 @@ export default function HomeHeader() {
   const isActive = (href: string) => {
     if (href === "/case-studies") {
       return caseStudyPaths.has(pathname);
+    }
+    if (href === "/blog") {
+      return pathname === "/blog" || pathname.startsWith("/blog/");
     }
     return pathname === href;
   };

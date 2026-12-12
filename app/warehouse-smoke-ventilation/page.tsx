@@ -4,10 +4,9 @@ import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import SimulationVideoPlayer from "../components/SimulationVideoPlayer";
 
 export const metadata: Metadata = {
-  title:
-    "Warehouse Smoke Ventilation Case Study | Wind-Driven CFD Fire Simulation | BHARAT CFD Solutions",
+  title: "Warehouse Smoke Ventilation CFD Study | Bharat CFD Solutions",
   description:
-    "Explore our Warehouse Smoke Ventilation case study evaluating roof-mounted smoke vent performance under wind-driven conditions using FDS-based CFD simulation. Comparison of base case and wind-driven sensitivity scenarios for performance-based fire safety design.",
+    "FDS CFD warehouse smoke ventilation study comparing still-air stratification and wind-driven inflow for performance-based fire design.",
   keywords:
     "Warehouse Smoke Ventilation, CFD Fire Simulation, Wind-Driven Smoke Control, Roof Smoke Vents CFD, FDS Warehouse Fire, Smoke Vent Performance, Performance-Based Fire Engineering, Warehouse Fire Safety, CFD Case Study, Fire Dynamics Simulator, BHARAT CFD Solutions",
   alternates: {
@@ -15,10 +14,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    title:
-      "Warehouse Smoke Ventilation Case Study | Wind-Driven CFD Fire Simulation",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
+    title: "Warehouse Smoke Ventilation CFD Study | Bharat CFD Solutions",
     description:
-      "FDS-based CFD study evaluating warehouse smoke vent performance under base case and wind-driven conditions, validating the smoke ventilation design against real-world fire scenarios.",
+      "FDS-based CFD study evaluating warehouse smoke vent performance under base case and wind-driven conditions.",
     url: "/warehouse-smoke-ventilation",
     images: [
       {

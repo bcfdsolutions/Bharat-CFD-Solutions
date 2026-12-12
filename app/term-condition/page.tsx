@@ -4,11 +4,14 @@ import LegalPageLayout from "../components/LegalPageLayout";
 export const metadata: Metadata = {
   title: "Terms and Conditions | Bharat CFD Solutions",
   description:
-    "Read the Terms and Conditions of BHARAT CFD Solutions governing the use of our website and engineering simulation services, including intellectual property, liability, and payment terms.",
+    "Read the Terms and Conditions governing use of the Bharat CFD Solutions website, simulation deliverables, intellectual property, and service terms.",
   alternates: {
     canonical: "/term-condition",
   },
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
     title: "Terms and Conditions | Bharat CFD Solutions",
     description:
       "Terms and Conditions governing the Bharat CFD Solutions website and CFD engineering simulation engagements.",
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
     title: "Terms and Conditions | Bharat CFD Solutions",
     description:
       "Terms and Conditions for Bharat CFD Solutions website and CFD engineering consultancy services.",
+    images: ["/images/logo.png"],
   },
 };
 

@@ -473,4 +473,104 @@
     margin-top: 0.25rem;
     flex-shrink: 0;
   }
+
+  .bcfd-legal-prose .policy-section {
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(23, 43, 58, 0.12);
+  }
+
+  .bcfd-legal-prose .policy-section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .bcfd-legal-prose h2 {
+    font-family: var(--font-display), var(--font-manrope), sans-serif;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #172b3a;
+    margin-bottom: 0.85rem;
+  }
+
+  .bcfd-legal-prose h3 {
+    font-family: var(--font-display), var(--font-manrope), sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #172b3a;
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .bcfd-legal-prose h3.numbered {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .bcfd-legal-prose .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    background: #172b3a;
+    color: #ffffff;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .bcfd-legal-prose p {
+    font-size: 0.965rem;
+    line-height: 1.78;
+    color: #364957;
+    margin-bottom: 0.95rem;
+  }
+
+  .bcfd-legal-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .bcfd-legal-prose ul {
+    margin: 0.85rem 0 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .bcfd-legal-prose ul li {
+    position: relative;
+    padding: 0.65rem 1rem 0.65rem 2rem;
+    background: #faf9f6;
+    border: 1px solid rgba(23, 43, 58, 0.08);
+    border-left: 3px solid #b66a42;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #293b46;
+  }
+
+  .bcfd-legal-prose ul li::before {
+    content: "›";
+    position: absolute;
+    left: 0.8rem;
+    top: 0.62rem;
+    color: #b66a42;
+    font-weight: 700;
+  }
+
+  .bcfd-legal-prose .info-box {
+    margin: 1rem 0;
+    padding: 1rem 1.2rem;
+    background: #f5f4f0;
+    border: 1px solid rgba(23, 43, 58, 0.12);
+    border-left: 3px solid #172b3a;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #293b46;
+  }
 }

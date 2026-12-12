@@ -4,10 +4,9 @@ import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import SimulationVideoPlayer from "../components/SimulationVideoPlayer";
 
 export const metadata: Metadata = {
-  title:
-    "Atrium CFD Analysis Case Study | Smoke Ventilation & Airflow Simulation | BHARAT CFD Solutions",
+  title: "Atrium Smoke Control CFD Case Study | Bharat CFD Solutions",
   description:
-    "Explore our Atrium CFD Analysis case study showcasing smoke ventilation, airflow distribution, thermal behavior, fire safety assessment, and HVAC performance simulation using advanced Computational Fluid Dynamics (CFD) techniques.",
+    "Atrium CFD & FDS smoke barrier analysis in India: evaluating buoyant smoke plumes, mechanical exhaust, and visibility for safer egress.",
   keywords:
     "Atrium CFD Analysis, Atrium Smoke Ventilation, CFD Case Study, Fire and Smoke Simulation, Atrium Airflow Analysis, Smoke Control System Design, HVAC CFD Analysis, Building Ventilation Simulation, Thermal Analysis, Fire Safety Engineering, CFD Services India, BHARAT CFD Solutions",
   alternates: {
@@ -15,10 +14,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "article",
-    title:
-      "Atrium CFD Analysis Case Study | Smoke Ventilation & Airflow Simulation",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
+    title: "Atrium Smoke Control CFD Case Study | Bharat CFD Solutions",
     description:
-      "Detailed CFD study of atrium smoke movement, ventilation effectiveness, thermal behavior, and fire safety performance for modern commercial buildings.",
+      "Detailed CFD study of atrium smoke movement, smoke barriers, and fire safety performance for modern commercial buildings.",
     url: "/atrium_case_study",
     images: [
       {

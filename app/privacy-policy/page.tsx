@@ -4,11 +4,14 @@ import LegalPageLayout from "../components/LegalPageLayout";
 export const metadata: Metadata = {
   title: "Privacy Policy | Bharat CFD Solutions",
   description:
-    "Read the Privacy Policy of BHARAT CFD Solutions to understand how we collect, use, protect and disclose your personal information when you use our website and services.",
+    "Read the Privacy Policy of Bharat CFD Solutions explaining how we collect, use, protect, and safeguard enquiry and project information.",
   alternates: {
     canonical: "/privacy-policy",
   },
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "BHARAT CFD Solutions",
     title: "Privacy Policy | Bharat CFD Solutions",
     description:
       "How Bharat CFD Solutions collects, uses, and protects personal and project enquiry data.",
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Bharat CFD Solutions",
     description:
       "Privacy Policy for Bharat CFD Solutions website and engineering consultancy enquiries.",
+    images: ["/images/logo.png"],
   },
 };
 
