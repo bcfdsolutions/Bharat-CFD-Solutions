@@ -19,6 +19,7 @@ export interface ContactFormPayload {
 export interface ContactApiResponse {
   success: boolean;
   message: string;
+  code?: "MAIL_NOT_CONFIGURED" | "VALIDATION_ERROR" | "SERVER_ERROR";
   dbSaved?: boolean;
   emailSent?: boolean;
 }

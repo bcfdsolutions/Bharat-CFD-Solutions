@@ -468,8 +468,7 @@ export const blogPosts: BlogPost[] = [
     slug: "hvac-cfd-simulation-thermal-comfort-cleanroom-data-center-india",
     articleNumber: "04",
     category: "HVAC, Cleanrooms & Data Centers",
-    seoTitle:
-      "HVAC CFD Simulation India: Data Centers & Cleanrooms | Bharat CFD",
+    seoTitle: "HVAC CFD India: Data Centers & Cleanrooms | Bharat CFD",
     metaDescription:
       "Optimize ASHRAE 55 thermal comfort, ASHRAE TC 9.9 data center rack cooling, and ISO 14644 cleanroom airflow across India with 3D HVAC CFD analysis.",
     keywords:
@@ -588,6 +587,156 @@ export const blogPosts: BlogPost[] = [
           "How does Bharat CFD Solutions align models with Indian outdoor weather conditions?",
         answer:
           "Boundary conditions incorporate realistic Indian regional climatic data (peak summer dry-bulb, wet-bulb, and solar insolation profiles) alongside internal sensible and latent heat loads for accurate year-round validation.",
+      },
+    ],
+  },
+  {
+    slug: "ev-fire-smoke-control-cfd-basement-charging-india",
+    articleNumber: "05",
+    category: "EV Fire & Charging Safety",
+    seoTitle: "EV Fire Smoke Control CFD for Basements in India | Bharat CFD",
+    metaDescription:
+      "Compare 7+ MW EV battery thermal runaway vs 4 MW ICE fires in Indian basements: FDS smoke extraction, toxic HF/CO dispersion, and Fire NOC CFD design.",
+    keywords:
+      "EV fire smoke simulation CFD India, electric vehicle basement parking CFD, EV charging bay ventilation NBC India, battery thermal runaway 7 MW HRR FDS, underground EV parking fire safety India",
+    title:
+      "EV Fire Smoke Control & Basement Charging CFD Simulation for Indian Buildings",
+    subtitle:
+      "Why 20–30% EV charging penetration in multi-level Indian basements challenges conventional 4 MW car fire designs—and how FDS models > 7 MW battery thermal runaway, HF/CO toxicity, and smoke clearance.",
+    excerpt:
+      "A technical engineering analysis for Indian commercial towers, IT parks, and residential basements on modelling > 7 MW EV thermal runaway fires, toxic HF off-gassing, ceiling spalling heat, and jet-fan exhaust under Fire NOC review.",
+    image: "/images/combined_4MW_medium_fire_optimised_1800.png",
+    imageWidth: 3840,
+    imageHeight: 2018,
+    imageAlt:
+      "FDS basement car park fire smoke velocity contour and jet fan extraction simulation by Bharat CFD Solutions",
+    publishedDate: "2026-12-12",
+    publishedDisplay: "December 12, 2026",
+    readTime: "8 min read",
+    author: "Bharat CFD Engineering Desk",
+    standards: ["NBC 2016 Part 4", "NFPA 88A / 92", "BS 7346-7", "NIST FDS"],
+    targetSectors: [
+      "EV Charging Basement Hubs",
+      "IT Parks & Commercial Towers",
+      "Residential High-Rise Parking",
+      "Mixed-Use Malls & Hospitals",
+    ],
+    relatedCaseStudy: {
+      title: "Underground Car Park — Fire and Smoke Simulation",
+      subtitle:
+        "Transient FDS analysis of jet fan airflow, visibility contours, and mechanical extraction during a fast-growth basement vehicle fire.",
+      href: "/underground-carpark-fire-simulation",
+    },
+    sections: [
+      {
+        id: "ice-vs-ev-fire-physics-india",
+        eyebrow: "Emerging Indian Risk",
+        heading:
+          "Why EV Thermal Runaway Demands Different CFD Assumptions Than Petrol/Diesel Fires",
+        paragraphs: [
+          "Across Mumbai, Bengaluru, Delhi NCR, Pune, Hyderabad, and Chennai, commercial IT campuses, shopping malls, and high-rise apartment complexes are rapidly allocating multi-level underground parking bays to Electric Vehicle (EV) charging infrastructure. As EV adoption scales across India, state fire departments and peer reviewers are asking a sharper engineering question: is a basement smoke control system sized for an older petrol car fire resilient against a lithium-ion battery thermal runaway event?",
+          "Unlike conventional Internal Combustion Engine Vehicles (ICEVs)—which typically peak between 3 MW and 5 MW Heat Release Rate (HRR)—EV thermal runaway triggers self-sustaining exothermic reactions inside underfloor battery packs. Research studies show EV fires frequently exceed 7 MW peak HRR with sustained burning durations, rapid smoke generation that drops visibility near the fire bay within 1 to 2 minutes, and localized ceiling temperatures surging past 450 °C to 600 °C.",
+        ],
+        bullets: [
+          "Higher thermal load: Peak HRRs frequently exceeding 7 MW increase buoyant smoke mass flow and concrete soffit spalling exposure",
+          "Persistent off-gassing: Battery modules re-ignite or vent flammable vapours even when external sprinklers cool surrounding air",
+          "Lower visibility margin: Fast soot production shrinks Available Safe Egress Time (ASET) across adjacent drive aisles",
+        ],
+      },
+      {
+        id: "ev-vs-ice-hrr-comparison",
+        eyebrow: "Parametric Fire Modelling",
+        heading:
+          "ICE Vehicle Fire (3–5 MW) vs. EV Thermal Runaway (7+ MW) in FDS Simulation",
+        paragraphs: [
+          "Performance-based FDS simulations allow MEP consultants and fire engineers to stress-test whether existing extract fan CFM/CMH, make-up air shafts, and jet-fan staging maintain clear evacuation paths when an EV charging bay ignites.",
+        ],
+        table: {
+          caption:
+            "Key CFD Boundary & Risk Differences: ICE Vehicle vs. EV Thermal Runaway",
+          headers: [
+            "Simulation Parameter",
+            "Conventional ICE Car Fire",
+            "EV Li-Ion Battery Thermal Runaway",
+          ],
+          rows: [
+            [
+              "Design Heat Release Rate (HRR)",
+              "Typically 3 MW – 5 MW fast-growth curve",
+              "Frequently > 7 MW peak HRR depending on battery pack capacity and state of charge",
+            ],
+            [
+              "Primary Toxic Species Tracked",
+              "Carbon Monoxide (CO), CO2, soot optical density",
+              "CO, CO2, Hydrogen Fluoride (HF), and dense toxic volatile organics (VOCs)",
+            ],
+            [
+              "Ceiling Thermal Exposure",
+              "Localized moderate-to-high plume temperatures",
+              "Rapidly surpasses 450 °C–600 °C+ directly overhead, stressing RC slab soffits",
+            ],
+            [
+              "Role of Automatic Sprinklers",
+              "Suppresses fire growth and restricts fuel spread",
+              "Does not extinguish internal cell reaction, but cuts radiant heat transfer > 60% to stop fire jumping to neighboring vehicles",
+            ],
+          ],
+        },
+      },
+      {
+        id: "toxic-plume-and-sprinkler-coupling",
+        eyebrow: "Ventilation Strategy",
+        heading:
+          "Balancing Jet Fan Thrust, Toxic HF/CO Sweep & Radiant Heat Containment",
+        paragraphs: [
+          "During a basement EV fire, indiscriminate high-velocity airflow directed straight across a burning vehicle can oxygenate lateral jet flares and push dense toxic smoke into stair lobbies. In CFD sensitivity studies, engineers tune jet fan activation sequences, thrust ratings, and extract shaft proximity so smoke is captured and swept toward perimeter exhaust risers while preserving fresh air entry paths for responding firefighters.",
+          "Coupling FDS thermal output with radiant heat flux contours also verifies safe bay zoning—demonstrating whether grouping high-power DC fast chargers near main ramp portals or exhaust plenums improves firefighter reachability and reduces multi-vehicle cascade risk.",
+        ],
+        callout: {
+          title: "EV Charging Placement Insight for Indian Basements",
+          body: "Locating dedicated EV fast-charging bays closer to primary mechanical smoke exhaust zones or ramp air-intake boundaries—and verifying that layout in FDS before MEP finalization—dramatically improves visibility along main core stairwells.",
+        },
+      },
+      {
+        id: "pan-india-ev-noc-checklist",
+        eyebrow: "Fire NOC Readiness",
+        heading:
+          "Practical EV Basement Fire Engineering Checklist Across India",
+        paragraphs: [
+          "As national building standards and municipal fire bye-laws continue tightening around underground EV charging stations, project teams should validate key engineering deliverables ahead of CFO submission:",
+        ],
+        bullets: [
+          "Run dual sensitivity scenarios: compare standard 4 MW baseline extraction vs. > 7 MW EV thermal runaway scenarios along charging clusters",
+          "Verify high-temperature fan certification (250 °C to 300 °C for 120 minutes) and uninterrupted emergency power/FCC interlocks",
+          "Assess 2.0 m breathing-height visibility (≥ 10 m along primary egress routes) and toxic CO/FED concentration limits",
+          "Evaluate overhead beam-to-jet-fan clearances and sprinkler radiant-cooling effectiveness between adjacent EV bays",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question:
+          "Are older 4 MW basement car park CFD assumptions enough for dedicated EV charging bays?",
+        answer:
+          "Not always. While sprinklered single ICE cars are commonly modelled around 3–5 MW, dense EV charging clusters face higher thermal runaway risk (> 7 MW HRR), toxic HF/CO off-gassing, and longer burn times—making dedicated EV sensitivity checks strongly advisable for complex Indian basements.",
+      },
+      {
+        question:
+          "Can water sprinklers put out a lithium-ion EV battery fire in a basement?",
+        answer:
+          "Automatic sprinklers generally cannot directly extinguish a thermal runaway inside a sealed underfloor battery pack, but FDS and experimental studies confirm sprinklers play a vital role by cooling the surrounding plume and reducing radiant heat flux to adjacent vehicles by over 60%.",
+      },
+      {
+        question:
+          "What toxic gases are evaluated in an EV basement fire CFD simulation?",
+        answer:
+          "Alongside Carbon Monoxide (CO), soot obscuration (visibility), and gas temperature at 1.8–2.0 m height, EV fire risk studies examine Hydrogen Fluoride (HF) yield assumptions and Fractional Effective Dose (FED) thresholds to protect evacuees and firefighters.",
+      },
+      {
+        question:
+          "Where is the safest place in a multi-level basement to locate EV charging bays?",
+        answer:
+          "Placing EV charging zones on the upper basement level near drive-in ramps, firefighter access shafts, or high-capacity perimeter smoke extract risers reduces travel distance for responders and shortens smoke exhaust paths—which Bharat CFD Solutions can verify quantitatively in FDS.",
       },
     ],
   },

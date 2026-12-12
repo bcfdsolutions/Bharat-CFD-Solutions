@@ -27,6 +27,7 @@ Email: info@bharatcfdsolution.com
 - ASET vs RSET FDS Smoke Tenability Analysis for Indian Metros & Atriums: https://www.bharatcfdsolution.com/blog/aset-vs-rset-fds-smoke-tenability-analysis-india
 - Basement Car Park Jet Fan CFD Ventilation & 4 MW Fire Simulation India: https://www.bharatcfdsolution.com/blog/basement-car-park-jet-fan-cfd-ventilation-india
 - HVAC CFD Simulation for Thermal Comfort, Cleanrooms & Data Centers in India: https://www.bharatcfdsolution.com/blog/hvac-cfd-simulation-thermal-comfort-cleanroom-data-center-india
+- EV Fire Smoke Control & Basement Charging CFD Simulation for Indian Buildings: https://www.bharatcfdsolution.com/blog/ev-fire-smoke-control-cfd-basement-charging-india
 
 ## Company & Consultation
 - About Us: https://www.bharatcfdsolution.com/about

@@ -22,7 +22,7 @@ const siteUrl =
 
 export default function BlogArticleLayout({ post }: { post: BlogPost }) {
   const canonicalPath = `/blog/${post.slug}`;
-  const otherPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const blogPostingSchema = {
     "@context": "https://schema.org",

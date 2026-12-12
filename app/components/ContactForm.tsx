@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  Mail,
+} from "lucide-react";
 import { buttonClasses } from "@/app/components/ui/button";
 import type { ContactApiResponse } from "@/types";
 
@@ -27,7 +33,26 @@ export default function ContactForm() {
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
     text: string;
+    mailtoHref?: string;
   } | null>(null);
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `CFD Project Enquiry${services ? ` — ${services}` : ""} (${name || "Client"})`
+    );
+    const body = encodeURIComponent(
+      [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone: ${phone || "Not provided"}`,
+        `Service Required: ${services || "General Enquiry"}`,
+        "",
+        "Project Scope & Requirements:",
+        message || "Please contact me regarding CFD engineering services.",
+      ].join("\n")
+    );
+    return `mailto:info@bharatcfdsolution.com?subject=${subject}&body=${body}`;
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -54,13 +79,18 @@ export default function ContactForm() {
         setStatusMessage({
           type: "error",
           text:
-            data.message || "Error: Something went wrong! Please try again.",
+            data.message || "We could not submit the form automatically.",
+          mailtoHref:
+            data.code === "MAIL_NOT_CONFIGURED" || data.code === "SERVER_ERROR"
+              ? buildMailtoHref()
+              : undefined,
         });
       }
     } catch {
       setStatusMessage({
         type: "error",
-        text: "Error: Something went wrong! Please try again.",
+        text: "Network error while sending your enquiry. Send directly to info@bharatcfdsolution.com below.",
+        mailtoHref: buildMailtoHref(),
       });
     } finally {
       setSubmitting(false);
@@ -209,7 +239,22 @@ export default function ContactForm() {
                 aria-hidden="true"
               />
             )}
-            <p className="leading-relaxed">{statusMessage.text}</p>
+            <div className="space-y-3">
+              <p className="leading-relaxed">{statusMessage.text}</p>
+              {statusMessage.mailtoHref && (
+                <a
+                  href={statusMessage.mailtoHref}
+                  className={buttonClasses({
+                    variant: "copper",
+                    size: "md",
+                    className: "inline-flex",
+                  })}
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  Send via Email (info@bharatcfdsolution.com)
+                </a>
+              )}
+            </div>
           </div>
         )}
 

@@ -14,9 +14,9 @@ const siteUrl =
 export const metadata: Metadata = {
   title: "CFD & Fire Engineering Blog India | Bharat CFD Solutions",
   description:
-    "In-depth technical guides for India on NBC 2016 Part 4 CFD smoke control, ASET vs RSET FDS analysis, basement jet fan ventilation, and HVAC CFD.",
+    "Pan-India technical CFD guides: NBC 2016 Part 4 smoke control, ASET vs RSET FDS analysis, basement jet fans, EV charging fire safety, and HVAC CFD.",
   keywords:
-    "CFD engineering blog India, NBC 2016 Part 4 CFD smoke simulation, ASET RSET FDS analysis India, basement car park jet fan CFD India, HVAC CFD cleanroom data center India",
+    "CFD engineering blog India, NBC 2016 Part 4 CFD smoke simulation, ASET RSET FDS analysis India, basement car park jet fan CFD India, EV fire smoke simulation CFD India, HVAC CFD cleanroom data center India",
   alternates: {
     canonical: "/blog",
   },

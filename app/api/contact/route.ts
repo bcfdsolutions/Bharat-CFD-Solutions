@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { isDatabaseConfigured, saveContactEnquiry } from "@/lib/db";
-import { isSmtpConfigured, sendContactEmails } from "@/lib/mailer";
+import { isEmailDeliveryConfigured, sendContactEmails } from "@/lib/mailer";
 import type { ContactApiResponse, ContactFormPayload } from "@/types";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
   try {
@@ -15,44 +17,64 @@ export async function POST(request: Request) {
       message: String(body.message ?? "").trim(),
     };
 
-    if (!payload.name || !payload.email) {
+    if (!payload.name || !payload.email || !EMAIL_REGEX.test(payload.email)) {
       return NextResponse.json<ContactApiResponse>(
         {
           success: false,
-          message: "Please provide your name and email address.",
+          code: "VALIDATION_ERROR",
+          message: "Please provide your name and a valid email address.",
         },
         { status: 400 }
       );
     }
 
-    let dbSaved = false;
-    let emailSent = false;
+    const dbConfigured = isDatabaseConfigured();
+    const emailConfigured = isEmailDeliveryConfigured();
 
-    if (isDatabaseConfigured()) {
-      await saveContactEnquiry(payload);
-      dbSaved = true;
-    }
-
-    if (isSmtpConfigured()) {
-      await sendContactEmails(payload);
-      emailSent = true;
-    }
-
-    if (!dbSaved && !emailSent) {
+    if (!dbConfigured && !emailConfigured) {
       return NextResponse.json<ContactApiResponse>(
         {
           success: false,
+          code: "MAIL_NOT_CONFIGURED",
           message:
-            "Server database/SMTP credentials are not configured. Please configure environment variables in .env.local.",
+            "Server email transport is not configured yet. Please send your enquiry directly to info@bharatcfdsolution.com using the button below.",
         },
         { status: 503 }
       );
     }
 
+    let dbSaved = false;
+    let emailSent = false;
+    let lastError: unknown = null;
+
+    if (dbConfigured) {
+      try {
+        await saveContactEnquiry(payload);
+        dbSaved = true;
+      } catch (err) {
+        lastError = err;
+        console.error("Database enquiry insert failed:", err);
+      }
+    }
+
+    if (emailConfigured) {
+      try {
+        await sendContactEmails(payload);
+        emailSent = true;
+      } catch (err) {
+        lastError = err;
+        console.error("Enquiry email delivery failed:", err);
+      }
+    }
+
+    if (!dbSaved && !emailSent) {
+      throw lastError ?? new Error("Failed to deliver contact enquiry.");
+    }
+
     return NextResponse.json<ContactApiResponse>({
       success: true,
       message:
-        "Thank You for Your interest in Bharat CFD, Our team will revert you soon.",
+        "Thank you for your interest in Bharat CFD Solutions. Your enquiry has been sent to info@bharatcfdsolution.com and our engineering team will respond shortly.",
       dbSaved,
       emailSent,
     });
@@ -61,7 +83,9 @@ export async function POST(request: Request) {
     return NextResponse.json<ContactApiResponse>(
       {
         success: false,
-        message: "Error: Something went wrong! Please try again.",
+        code: "SERVER_ERROR",
+        message:
+          "We could not transmit your message automatically right now. Please email info@bharatcfdsolution.com directly using the option below.",
       },
       { status: 500 }
     );
