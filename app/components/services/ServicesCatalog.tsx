@@ -83,6 +83,33 @@ export default function ServicesCatalog({
                   <p className="mt-3 text-sm leading-relaxed text-[#475A66]">
                     {service.summary}
                   </p>
+
+                  <dl className="mt-4 space-y-2 border-t border-[#172B3A]/10 pt-4 text-xs leading-relaxed">
+                    <div>
+                      <dt className="inline font-mono font-bold text-[#924B27] uppercase">
+                        Problem Solved:{" "}
+                      </dt>
+                      <dd className="inline text-[#364957]">
+                        {service.problemSolved}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-mono font-bold text-[#172B3A] uppercase">
+                        Key Benefit:{" "}
+                      </dt>
+                      <dd className="inline text-[#364957]">
+                        {service.benefit}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-mono font-bold text-[#475A66] uppercase">
+                        Sectors:{" "}
+                      </dt>
+                      <dd className="inline text-[#475A66]">
+                        {service.applications.join(" · ")}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
                 <div className="mt-6 border-t border-[#172B3A]/10 pt-4">
@@ -91,7 +118,7 @@ export default function ServicesCatalog({
                   </p>
                   <div className="mt-3 flex items-center justify-between gap-3">
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${encodeURIComponent(service.title)}#contact-form`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-[#172B3A] uppercase transition-colors group-hover:text-[#924B27]"
                     >
                       Enquire Service

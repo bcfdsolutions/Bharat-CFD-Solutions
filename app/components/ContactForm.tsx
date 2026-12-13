@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowRight,
@@ -30,6 +30,17 @@ export default function ContactForm() {
   const [services, setServices] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("service");
+    if (!requested) return;
+    const match = serviceOptions.find(
+      (opt) => opt.toLowerCase() === requested.trim().toLowerCase()
+    );
+    if (match) {
+      setServices(match);
+    }
+  }, []);
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -240,7 +251,25 @@ export default function ContactForm() {
               />
             )}
             <div className="space-y-3">
-              <p className="leading-relaxed">{statusMessage.text}</p>
+              {statusMessage.type === "success" ? (
+                <div className="space-y-1.5">
+                  <p className="font-semibold leading-relaxed">
+                    {statusMessage.text}
+                  </p>
+                  <p className="text-xs leading-relaxed text-emerald-900">
+                    For time-sensitive submissions, you can also call{" "}
+                    <a
+                      href="tel:+919122540666"
+                      className="font-semibold underline underline-offset-2"
+                    >
+                      +91 9122540666
+                    </a>{" "}
+                    or share large CAD/BIM files referencing your project name.
+                  </p>
+                </div>
+              ) : (
+                <p className="leading-relaxed">{statusMessage.text}</p>
+              )}
               {statusMessage.mailtoHref && (
                 <a
                   href={statusMessage.mailtoHref}

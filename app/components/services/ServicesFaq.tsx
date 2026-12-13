@@ -18,6 +18,18 @@ export const servicesFaqs: BlogFaqItem[] = [
   },
   {
     question:
+      "How does a typical CFD engineering engagement progress from brief to delivery?",
+    answer:
+      "Every study follows five structured stages: architectural and code review, 3D domain geometry and mesh generation, transient FDS or HVAC solver simulation across base and worst-case conditions, Smokeview/slice evaluation (visibility, temperature, velocity, radiation, and ASET), and clear design recommendations in an authority-ready report.",
+  },
+  {
+    question:
+      "What determines the turnaround time and cost of a CFD simulation study?",
+    answer:
+      "Project scope depends on total floor area or atrium height, geometric complexity, target cell resolution, the number of comparative fire or ventilation scenarios required, and statutory reporting depth. Bharat CFD Solutions provides a clear project proposal once CAD plans and design criteria are shared.",
+  },
+  {
+    question:
       "Do you support projects outside Bengaluru across other Indian cities?",
     answer:
       "Yes. From our Bengaluru consultancy hub, we deliver FDS fire, smoke management, basement ventilation, and HVAC CFD analyses digitally for developments across Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata, and pan-India transit corridors.",

@@ -239,7 +239,7 @@ export default function ServicesCarousel({
 
                   <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${encodeURIComponent(current.title)}#contact-form`}
                       className={buttonClasses({ variant: "copper", size: "md" })}
                     >
                       Discuss This Service

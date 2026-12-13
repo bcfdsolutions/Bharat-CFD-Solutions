@@ -6,6 +6,7 @@ import HomeServices from "./components/home/HomeServices";
 import HomeCaseStudies from "./components/home/HomeCaseStudies";
 import HomeWhyCfd from "./components/home/HomeWhyCfd";
 import HomeMethodology from "./components/home/HomeMethodology";
+import HomeFaq, { homeFaqs } from "./components/home/HomeFaq";
 import HomeContactCta from "./components/home/HomeContactCta";
 import HomeFooter from "./components/home/HomeFooter";
 
@@ -110,6 +111,62 @@ export default function HomePage() {
           "ASET Analysis",
           "Performance-Based Fire Engineering",
         ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "CFD & Fire Engineering Consultancy Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Ventilation Analysis (HVAC CFD)",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Fire Analysis (FDS Simulation)",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Smoke Propagation Modelling",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Safe Egress & Evacuation (ASET Assessment)",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Radiation Heat Analysis",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Performance-Based Fire & Smoke Design",
+              },
+            },
+          ],
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-9122540666",
+          email: "info@bharatcfdsolution.com",
+          contactType: "engineering consultation",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
         parentOrganization: {
           "@id": `${siteUrl}/#organization`,
         },
@@ -129,6 +186,18 @@ export default function HomePage() {
         },
         inLanguage: "en-IN",
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        mainEntity: homeFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 
@@ -146,6 +215,7 @@ export default function HomePage() {
         <HomeCaseStudies />
         <HomeWhyCfd />
         <HomeMethodology />
+        <HomeFaq />
         <HomeContactCta />
       </main>
       <HomeFooter />

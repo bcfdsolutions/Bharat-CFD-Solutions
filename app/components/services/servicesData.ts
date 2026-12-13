@@ -5,6 +5,8 @@ export interface ServiceSpec {
   title: string;
   shortTitle: string;
   summary: string;
+  problemSolved: string;
+  benefit: string;
   technicalScope: string[];
   applications: string[];
   solverLabel: string;
@@ -22,6 +24,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "Ventilation",
     summary:
       "Ensure your designed HVAC system operates effectively, maintaining thermal comfort, air velocity balance and contaminant dilution within safe limits for occupants and equipment.",
+    problemSolved:
+      "Prevents stagnant airflow zones, high thermal stratification, CO buildup and hot-air recirculation before ductwork or diffusers are installed.",
+    benefit:
+      "Verifies diffuser throws, optimizes mechanical energy consumption and validates ASHRAE comfort or contaminant dilution targets.",
     technicalScope: [
       "3D indoor airflow distribution, supply diffuser throw & return balance",
       "Thermal stratification & dead-zone elimination across high-volume halls",
@@ -46,6 +52,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "Fire Analysis",
     summary:
       "Identify fire risks and model credible design fire scenarios in Fire Dynamics Simulator (FDS) to enable performance-based design, creating safer, tenable building environments that meet fire codes.",
+    problemSolved:
+      "Replaces static rule-of-thumb assumptions in oversized or open volumes with time-resolved fire plume and ceiling temperature physics.",
+    benefit:
+      "Demonstrates quantitative fire code equivalence under NBC, NFPA 92 and NFPA 130 for complex building geometries.",
     technicalScope: [
       "Credible heat release rate (HRR) & t² design fire growth modelling",
       "Plume temperature slices, gas velocity & ceiling impingement analysis",
@@ -70,6 +80,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "Smoke Control",
     summary:
       "Model smoke spread, buoyancy and containment boundaries in detail—smoke has proven more fatal than fire itself—so mechanical extraction and passive barriers control emergency behavior.",
+    problemSolved:
+      "Eliminates blind spots around plugholing, wind-driven smoke backflow and upper-gallery smoke spill in tall or interconnected spaces.",
+    benefit:
+      "Right-sizes smoke exhaust fan capacities, make-up air velocities and smoke curtain drop heights prior to construction.",
     technicalScope: [
       "Transient optical density & visibility mapping along concourses & galleries",
       "Passive smoke barrier depth optimization & reservoir containment studies",
@@ -94,6 +108,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "Safe Egress",
     summary:
       "Evaluate detection time, pre-travel time and occupant travel time alongside tenability thresholds to verify safe emergency evacuation and pressurization protection across egress paths.",
+    problemSolved:
+      "Quantifies whether smoke layer descent, CO toxicity or excessive temperature reaches escape corridors before occupants exit safely.",
+    benefit:
+      "Establishes defensible Available Safe Egress Time (ASET) margins and verifies pressurized stairwell performance during door openings.",
     technicalScope: [
       "Available Safe Egress Time (ASET) vs Required Safe Egress Time (RSET)",
       "Human-height visibility (≥ 10 m), CO toxicity and temperature tenability checks",
@@ -118,6 +136,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "Heat Flux",
     summary:
       "Analyze radiant heat flux impact on occupants, glazed facades and adjacent building envelopes—verifying boundary separation so exposure remains below the 2.5 kW/m² safety threshold.",
+    problemSolved:
+      "Identifies fire-spread exposure across adjacent building lots, atrium glazing and external escape walkways early in design.",
+    benefit:
+      "Provides defensible thermal flux contours (< 2.5 kW/m²) to validate building separation and façade fire-rating strategies.",
     technicalScope: [
       "Boundary incident radiant heat flux contours across glazing & cladding",
       "Adjacent building separation distance & lot-line thermal safety studies",
@@ -142,6 +164,10 @@ export const engineeringServices: ServiceSpec[] = [
     shortTitle: "PBD Design",
     summary:
       "End-to-end performance-based fire and smoke engineering consultancy integrating all CFD modeling disciplines into a holistic, code-compliant and authority-ready safety strategy.",
+    problemSolved:
+      "Bridges the gap when architectural innovation—such as tall atriums or mega-warehouses—departs from prescriptive fire and ventilation limits.",
+    benefit:
+      "Delivers transparent, submission-ready engineering reports backed by deterministic FDS and CFD sensitivity comparisons.",
     technicalScope: [
       "Fire engineering brief (FEB) formulation with deterministic design scenarios",
       "Fan capacity, make-up air, damper & smoke curtain sizing optimization",

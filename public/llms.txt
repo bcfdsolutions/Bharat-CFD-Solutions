@@ -1,35 +1,56 @@
 # BHARAT CFD Solutions
 
-> Computational Fluid Dynamics (CFD) Simulation & Fire Engineering Consultancy serving commercial, industrial, and infrastructure projects across India.
+> Specialized Computational Fluid Dynamics (CFD) Simulation, FDS Fire Engineering & HVAC Consultancy headquartered in Bengaluru and serving commercial, industrial, and transit infrastructure developments across India.
 
-Official Website: https://www.bharatcfdsolution.com
-Headquarters: 1701, Plumeria, 3/1, Rt Nagar, Richards Town, Bengaluru, Karnataka 560005, India
-Telephone: +91 9122540666
-Email: info@bharatcfdsolution.com
+Note: This file serves as a structured machine-readable index of verified pages and facts published on the official website.
 
-## Core Engineering Services
-- Ventilation Analysis & HVAC CFD Modelling: https://www.bharatcfdsolution.com/services
-- Fire Analysis & FDS Simulation: https://www.bharatcfdsolution.com/services
-- Smoke Propagation & Visibility Analysis: https://www.bharatcfdsolution.com/services
-- Safe Egress & ASET Evacuation Modelling: https://www.bharatcfdsolution.com/services
-- Radiation Heat Flux Analysis: https://www.bharatcfdsolution.com/services
-- Performance-Based Fire & Smoke Design: https://www.bharatcfdsolution.com/services
+## Entity & Contact Details
+- Legal / Brand Name: BHARAT CFD Solutions (Bharat CFD Solutions)
+- Official Website: https://www.bharatcfdsolution.com
+- Practice Focus: Computational Fluid Dynamics (CFD) simulation, Fire Dynamics Simulator (FDS) fire & smoke propagation modelling, Available Safe Egress Time (ASET) assessment, radiation heat flux analysis, and HVAC ventilation engineering
+- Experience: 5+ years of simulation consultancy expertise
+- Headquarters: 1701, Plumeria, 3/1, Rt Nagar, Richards Town, Bengaluru, Karnataka 560005, India (13.00° N, 77.60° E)
+- Service Geography: India (including Bengaluru, Mumbai, Delhi NCR, Gurugram, Noida, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata, and regional transit corridors)
+- Telephone / WhatsApp: +91 9122540666
+- Email: info@bharatcfdsolution.com
+- LinkedIn: https://www.linkedin.com/company/bharat-cfd-solution/
+
+## Reference Standards & Solvers Used
+- Simulation Solvers: NIST Fire Dynamics Simulator (FDS), Smokeview, steady-state & transient 3D Navier-Stokes CFD
+- Codes & Engineering Frameworks: National Building Code of India (NBC 2016 Part 4), NFPA 92, NFPA 130, NFPA 88A, NFPA 502, BS 7346-7, ASHRAE 62.1, ASHRAE 55, ASHRAE TC 9.9, ISO 7730, ISO 14644
+
+## Primary Website Sections
+- Homepage: https://www.bharatcfdsolution.com
+- About Us & Practice Coverage: https://www.bharatcfdsolution.com/about
+- Specialized CFD & Fire Engineering Services: https://www.bharatcfdsolution.com/services
+- Case Studies Archive: https://www.bharatcfdsolution.com/case-studies
+- Technical Engineering Blog Hub: https://www.bharatcfdsolution.com/blog
+- Contact & Project Consultation Brief: https://www.bharatcfdsolution.com/contact
+- Sitemap XML: https://www.bharatcfdsolution.com/sitemap.xml
+- RSS Technical Feed: https://www.bharatcfdsolution.com/feed.xml
+
+## Core Engineering Services (All Scoped Custom Per Project CAD/BIM)
+- Ventilation Analysis (HVAC CFD): Thermal comfort (PMV/PPD), supply diffuser throw, air age, and CO/contaminant dilution in atriums, halls, car parks, cleanrooms, and data centers — https://www.bharatcfdsolution.com/services
+- Fire Analysis (NIST FDS): Credible design fire Heat Release Rate (HRR) and t-squared growth curves evaluating plume temperatures, gas velocities, and ceiling thermal exposure — https://www.bharatcfdsolution.com/services
+- Smoke Propagation Modelling: Buoyant smoke movement, optical visibility (VIS_C), passive smoke curtain depth sizing, and wind-driven extraction sensitivity — https://www.bharatcfdsolution.com/services
+- Safe Egress & Evacuation (ASET Assessment): Human-height visibility (>= 10 m), gas temperature (< 60 °C), and CO/FED tenability vs evacuation timelines plus stairwell pressurization checks — https://www.bharatcfdsolution.com/services
+- Radiation Heat Analysis: Surface thermal radiation flux modelling to keep structural envelopes and occupant paths safely below critical thresholds (such as 2.5 kW/m²) — https://www.bharatcfdsolution.com/services
+- Performance-Based Fire & Smoke Design: Authority-ready engineering reports, sensitivity comparisons, and compliance documentation tailored to NBC, NFPA, and ASHRAE — https://www.bharatcfdsolution.com/services
 
 ## Verified Case Studies
-- Atrium Smoke Control — The Impact of Smoke Barriers: https://www.bharatcfdsolution.com/atrium_case_study
+- Atrium Smoke Control — The Impact of Passive Smoke Barriers (NFPA 92): https://www.bharatcfdsolution.com/atrium_case_study
 - Warehouse Smoke Ventilation — Performance Under Wind-Driven Conditions: https://www.bharatcfdsolution.com/warehouse-smoke-ventilation
-- Elevated Metro Station — FDS Smoke Management & ASET Assessment: https://www.bharatcfdsolution.com/smoke-management-assessment-elevated-metro-station-fds
-- Underground Car Park — Fire & Smoke Simulation: https://www.bharatcfdsolution.com/underground-carpark-fire-simulation
+- Elevated Metro Station — FDS Smoke Management & ASET Assessment (25% vs 50% Facade Openings): https://www.bharatcfdsolution.com/smoke-management-assessment-elevated-metro-station-fds
+- Underground Car Park — Fire and Smoke Simulation (4 MW Car Fire & Jet Fan Airflow): https://www.bharatcfdsolution.com/underground-carpark-fire-simulation
 
-## Pan-India Engineering Guides & Blog
-- Technical Insights Hub: https://www.bharatcfdsolution.com/blog
-- NBC 2016 Part 4 Smoke Control & CFD Fire NOC Guide for India: https://www.bharatcfdsolution.com/blog/nbc-2016-part-4-cfd-smoke-control-approval-india
-- ASET vs RSET FDS Smoke Tenability Analysis for Indian Metros & Atriums: https://www.bharatcfdsolution.com/blog/aset-vs-rset-fds-smoke-tenability-analysis-india
-- Basement Car Park Jet Fan CFD Ventilation & 4 MW Fire Simulation India: https://www.bharatcfdsolution.com/blog/basement-car-park-jet-fan-cfd-ventilation-india
-- HVAC CFD Simulation for Thermal Comfort, Cleanrooms & Data Centers in India: https://www.bharatcfdsolution.com/blog/hvac-cfd-simulation-thermal-comfort-cleanroom-data-center-india
+## Pan-India Technical Engineering Guides (Blog)
+- NBC 2016 Part 4 Smoke Control & CFD Approval Guide for Indian Buildings: https://www.bharatcfdsolution.com/blog/nbc-2016-part-4-cfd-smoke-control-approval-india
+- ASET vs RSET Analysis in FDS — Tenability Engineering for Indian Metros & Atriums: https://www.bharatcfdsolution.com/blog/aset-vs-rset-fds-smoke-tenability-analysis-india
+- Basement Car Park Jet Fan CFD Ventilation — CO Dilution & Fire Mode in India: https://www.bharatcfdsolution.com/blog/basement-car-park-jet-fan-cfd-ventilation-india
+- HVAC CFD Simulation Across India — Thermal Comfort, Data Centers & Cleanrooms: https://www.bharatcfdsolution.com/blog/hvac-cfd-simulation-thermal-comfort-cleanroom-data-center-india
 - EV Fire Smoke Control & Basement Charging CFD Simulation for Indian Buildings: https://www.bharatcfdsolution.com/blog/ev-fire-smoke-control-cfd-basement-charging-india
 
-## Company & Consultation
-- About Us: https://www.bharatcfdsolution.com/about
-- Case Studies Archive: https://www.bharatcfdsolution.com/case-studies
-- Request a Consultation: https://www.bharatcfdsolution.com/contact
+## Key Questions Answered on the Site
+- What is Computational Fluid Dynamics (CFD)? Numerical fluid-flow and heat-transfer simulation solving governing conservation equations on 3D architectural geometry before construction.
+- Which sectors are served? Commercial high-rises, shopping mall atriums, metro stations, multi-level basements, EV charging bays, high-bay warehouses, cleanrooms, and data centers across India.
+- How is an engagement started? Share architectural CAD/BIM drawings, mechanical schedules, and design code targets via https://www.bharatcfdsolution.com/contact or info@bharatcfdsolution.com.
