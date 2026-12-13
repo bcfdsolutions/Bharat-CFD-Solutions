@@ -15,6 +15,8 @@ export async function POST(request: Request) {
       phone: String(body.phone ?? "").trim(),
       services: String(body.services ?? "").trim(),
       message: String(body.message ?? "").trim(),
+      consentAccepted: Boolean(body.consentAccepted),
+      consentTimestamp: new Date().toISOString(),
     };
 
     if (!payload.name || !payload.email || !EMAIL_REGEX.test(payload.email)) {
@@ -23,6 +25,18 @@ export async function POST(request: Request) {
           success: false,
           code: "VALIDATION_ERROR",
           message: "Please provide your name and a valid email address.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!payload.consentAccepted) {
+      return NextResponse.json<ContactApiResponse>(
+        {
+          success: false,
+          code: "VALIDATION_ERROR",
+          message:
+            "Please confirm your consent to process your enquiry details under our DPDP Privacy Policy before submitting.",
         },
         { status: 400 }
       );

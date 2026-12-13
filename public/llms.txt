@@ -28,6 +28,8 @@ Note: This file serves as a structured machine-readable index of verified pages 
 - Contact & Project Consultation Brief: https://www.bharatcfdsolution.com/contact
 - Sitemap XML: https://www.bharatcfdsolution.com/sitemap.xml
 - RSS Technical Feed: https://www.bharatcfdsolution.com/feed.xml
+- Privacy Policy & DPDP Grievance Desk: https://www.bharatcfdsolution.com/privacy-policy
+- Terms & Conditions: https://www.bharatcfdsolution.com/term-condition
 
 ## Core Engineering Services (All Scoped Custom Per Project CAD/BIM)
 - Ventilation Analysis (HVAC CFD): Thermal comfort (PMV/PPD), supply diffuser throw, air age, and CO/contaminant dilution in atriums, halls, car parks, cleanrooms, and data centers — https://www.bharatcfdsolution.com/services

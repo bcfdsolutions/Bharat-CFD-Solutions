@@ -14,6 +14,8 @@ export interface ContactFormPayload {
   phone: string;
   services: string;
   message: string;
+  consentAccepted?: boolean;
+  consentTimestamp?: string;
 }
 
 export interface ContactApiResponse {

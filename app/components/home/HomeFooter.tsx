@@ -163,6 +163,12 @@ export default function HomeFooter() {
               Privacy Policy
             </Link>
             <Link
+              href="/privacy-policy#grievance-redressal"
+              className="transition-colors hover:text-white"
+            >
+              Grievance &amp; Data Rights
+            </Link>
+            <Link
               href="/term-condition"
               className="transition-colors hover:text-white"
             >
@@ -173,6 +179,12 @@ export default function HomeFooter() {
               className="transition-colors hover:text-white"
             >
               Sitemap
+            </a>
+            <a
+              href="/feed.xml"
+              className="transition-colors hover:text-white"
+            >
+              RSS Feed
             </a>
           </div>
         </div>

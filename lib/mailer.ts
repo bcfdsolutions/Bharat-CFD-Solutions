@@ -56,6 +56,9 @@ function buildAdminEmailHtml(data: ContactFormPayload): string {
     /\n/g,
     "<br>"
   );
+  const safeConsent = data.consentAccepted
+    ? `Explicitly consented (${escapeHtml(data.consentTimestamp || new Date().toISOString())})`
+    : "Submitted";
 
   return `
     <html>
@@ -70,6 +73,7 @@ function buildAdminEmailHtml(data: ContactFormPayload): string {
             <p style="margin:0 0 10px;"><strong>Email:</strong> ${safeEmail}</p>
             <p style="margin:0 0 10px;"><strong>Phone:</strong> ${safePhone}</p>
             <p style="margin:0 0 10px;"><strong>Service Required:</strong> ${safeServices}</p>
+            <p style="margin:0 0 10px;"><strong>DPDP Consent:</strong> ${safeConsent}</p>
             <div style="margin-top:16px;padding:16px;background:#FAF9F6;border-left:3px solid #B66A42;">
               <strong style="display:block;margin-bottom:6px;">Project Scope &amp; Message:</strong>
               ${safeMessage}

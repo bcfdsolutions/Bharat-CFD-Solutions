@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import LegalPageLayout from "../components/LegalPageLayout";
 
 export const metadata: Metadata = {
@@ -35,8 +36,8 @@ export default function TermsConditionPage() {
       subtitle="Please read these terms carefully before using our website or engaging BHARAT CFD Solutions for engineering simulation and CFD analysis services."
       breadcrumbCurrent="Terms & Conditions"
       canonicalPath="/term-condition"
-      lastUpdated="January 2026"
-      contactBoxTitle="Questions about our Terms?"
+      lastUpdated="December 2026"
+      contactBoxTitle="Questions About Our Terms or Indian Compliance?"
     >
       <div className="policy-section">
         <h2>Agreement to Terms</h2>
@@ -96,7 +97,8 @@ export default function TermsConditionPage() {
           <li>Transmit unsolicited commercial communications (spam)</li>
           <li>
             Attempt to gain unauthorised access to any part of our website or
-            systems
+            systems, or probe, scan, or disrupt infrastructure in violation of
+            the Information Technology Act, 2000 (Sections 43 &amp; 66)
           </li>
           <li>
             Reproduce, duplicate, copy, or resell any part of our website
@@ -106,6 +108,16 @@ export default function TermsConditionPage() {
             Upload or transmit any malicious code, viruses, or harmful material
           </li>
         </ul>
+        <p>
+          All personal data collected through this website is governed by our{" "}
+          <Link
+            href="/privacy-policy"
+            className="font-semibold text-[#924B27] underline underline-offset-2"
+          >
+            DPDP Act 2023 Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
 
       <div className="policy-section">
@@ -298,10 +310,12 @@ export default function TermsConditionPage() {
           times, error-free, or free from viruses or other harmful components.
         </p>
         <p>
-          Simulation outputs represent engineering estimates based on defined
-          models, boundary conditions, and assumptions. They are not a
-          substitute for professional site inspections, physical testing, or
-          statutory approvals where required.
+          Simulation outputs represent engineering analyses based on defined
+          models, boundary conditions, and reference frameworks (such as NBC 2016
+          Part 4, NFPA, and ASHRAE). Final statutory clearances, Fire NOCs, and
+          building permissions remain subject to inspection and approval by the
+          competent Indian Authority Having Jurisdiction (such as municipal
+          corporations or Chief Fire Officers).
         </p>
       </div>
 
@@ -311,9 +325,13 @@ export default function TermsConditionPage() {
         </h3>
         <p>
           These Terms and Conditions shall be governed by and construed in
-          accordance with the laws of India. Any disputes arising from these
-          Terms or your use of our services shall be subject to the exclusive
-          jurisdiction of the courts located in Bengaluru, Karnataka, India.
+          accordance with the laws of India—including the{" "}
+          <strong>Indian Contract Act, 1872</strong>, the{" "}
+          <strong>Information Technology Act, 2000</strong>, the{" "}
+          <strong>Digital Personal Data Protection Act, 2023</strong>, and
+          applicable Indian tax laws. Any disputes arising from these Terms or
+          your use of our services shall be subject to the exclusive jurisdiction
+          of the courts located in Bengaluru, Karnataka, India.
         </p>
         <p>
           We encourage clients to contact us directly to resolve any concerns

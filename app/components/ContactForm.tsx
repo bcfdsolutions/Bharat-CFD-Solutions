@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
   Loader2,
   Mail,
+  ShieldCheck,
 } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui/button";
 import type { ContactApiResponse } from "@/types";
@@ -29,6 +31,7 @@ export default function ContactForm() {
   const [phone, setPhone] = useState("");
   const [services, setServices] = useState("");
   const [message, setMessage] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -74,7 +77,14 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, services, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          services,
+          message,
+          consentAccepted,
+        }),
       });
 
       const data = (await res.json()) as ContactApiResponse;
@@ -86,6 +96,7 @@ export default function ContactForm() {
         setPhone("");
         setServices("");
         setMessage("");
+        setConsentAccepted(false);
       } else {
         setStatusMessage({
           type: "error",
@@ -227,6 +238,61 @@ export default function ContactForm() {
             onChange={(e) => setMessage(e.target.value)}
             className={`${inputStyles} min-h-[132px] resize-y`}
           />
+        </div>
+
+        {/* DPDP Act, 2023 (Sections 5 & 6) Notice & Affirmative Consent */}
+        <div className="border border-[#172B3A]/14 bg-white p-4">
+          <div className="mb-2 flex items-center gap-2 font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#924B27] uppercase">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Notice &amp; Consent (DPDP Act, 2023)</span>
+          </div>
+          <p className="text-xs leading-relaxed text-[#475A66]">
+            <strong>Data Fiduciary:</strong> BHARAT CFD Solutions (Bengaluru).
+            <strong> Purpose:</strong> Your name, email, phone number, and
+            project notes are processed solely to evaluate your CFD enquiry and
+            prepare an engineering proposal. You may withdraw consent or request
+            correction/erasure anytime via{" "}
+            <a
+              href="mailto:info@bharatcfdsolution.com"
+              className="font-semibold text-[#172B3A] underline underline-offset-2"
+            >
+              info@bharatcfdsolution.com
+            </a>{" "}
+            or our{" "}
+            <Link
+              href="/privacy-policy#grievance-redressal"
+              className="font-semibold text-[#172B3A] underline underline-offset-2"
+            >
+              Privacy &amp; Grievance Notice
+            </Link>
+            .
+          </p>
+          <label
+            htmlFor="dpdp-consent"
+            className="mt-3 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#172B3A]"
+          >
+            <input
+              id="dpdp-consent"
+              name="consentAccepted"
+              type="checkbox"
+              required
+              checked={consentAccepted}
+              onChange={(e) => setConsentAccepted(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#A25832]"
+            />
+            <span>
+              I give free, specific, and informed consent to BHARAT CFD Solutions
+              to process my submitted contact details to respond to this
+              consultation request in accordance with the{" "}
+              <Link
+                href="/privacy-policy"
+                className="font-semibold text-[#924B27] underline underline-offset-2"
+              >
+                Privacy Policy
+              </Link>
+              . <span className="text-[#924B27]">*</span>
+            </span>
+          </label>
         </div>
 
         {statusMessage && (
