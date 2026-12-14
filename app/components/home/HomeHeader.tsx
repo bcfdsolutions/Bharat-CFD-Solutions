@@ -65,20 +65,22 @@ export default function HomeHeader() {
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A25832]"
+          className="group flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A25832]"
         >
-          <Image
-            src="/images/logo.png"
-            alt=""
-            width={42}
-            height={42}
-            className="h-10 w-10 object-contain"
-          />
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+            <Image
+              src="/images/logo.png"
+              alt=""
+              width={42}
+              height={42}
+              className="h-10 w-10 object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:rotate-[360deg] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+            />
+          </span>
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-extrabold tracking-[0.16em] text-[#172B3A]">
               BHARAT
             </span>
-            <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#475A66] uppercase">
+            <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#475A66] uppercase transition-colors duration-300 group-hover:text-[#A25832]">
               CFD Solutions
             </span>
           </span>
