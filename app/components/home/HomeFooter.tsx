@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Mail, MapPin, Phone } from "lucide-react";
+import CopyBadge from "@/app/components/ui/CopyBadge";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -37,19 +38,21 @@ export default function HomeFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <Image
-                src="/images/logo.png"
-                alt=""
-                width={42}
-                height={42}
-                className="h-10 w-10 object-contain"
-              />
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+                <Image
+                  src="/images/logo.png"
+                  alt=""
+                  width={42}
+                  height={42}
+                  className="h-10 w-10 object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:rotate-[360deg] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+                />
+              </span>
               <span className="flex flex-col leading-none">
                 <span className="text-[15px] font-extrabold tracking-[0.16em] text-white">
                   BHARAT
                 </span>
-                <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#BAC8D3] uppercase">
+                <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#BAC8D3] uppercase transition-colors duration-300 group-hover:text-[#E39C74]">
                   CFD Solutions
                 </span>
               </span>
@@ -67,19 +70,25 @@ export default function HomeFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Bharat CFD Solutions on LinkedIn"
-                className="inline-flex h-9 items-center gap-1.5 border border-white/20 bg-[#10202C] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#E39C74] hover:text-[#E39C74]"
+                className="group inline-flex h-9 items-center gap-1.5 border border-white/20 bg-[#10202C] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#E39C74] hover:text-[#E39C74]"
               >
                 LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href="https://wa.me/919122540666"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 border border-white/20 bg-[#10202C] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#E39C74] hover:text-[#E39C74]"
+                className="group inline-flex h-9 items-center gap-1.5 border border-white/20 bg-[#10202C] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#E39C74] hover:text-[#E39C74]"
               >
                 WhatsApp
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
@@ -157,23 +166,37 @@ export default function HomeFooter() {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/15 bg-[#10202C] text-[#E39C74]">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <a
-                  href="tel:+919122540666"
-                  className="font-medium text-[#DCE4EA] transition-colors hover:text-[#E39C74]"
-                >
-                  +91 9122540666
-                </a>
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                  <a
+                    href="tel:+919122540666"
+                    className="font-medium text-[#DCE4EA] transition-colors hover:text-[#E39C74]"
+                  >
+                    +91 9122540666
+                  </a>
+                  <CopyBadge
+                    value="+91 9122540666"
+                    label="phone number"
+                    variant="dark"
+                  />
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/15 bg-[#10202C] text-[#E39C74]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <a
-                  href="mailto:info@bharatcfdsolution.com"
-                  className="break-all font-medium text-[#DCE4EA] transition-colors hover:text-[#E39C74]"
-                >
-                  info@bharatcfdsolution.com
-                </a>
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                  <a
+                    href="mailto:info@bharatcfdsolution.com"
+                    className="break-all font-medium text-[#DCE4EA] transition-colors hover:text-[#E39C74]"
+                  >
+                    info@bharatcfdsolution.com
+                  </a>
+                  <CopyBadge
+                    value="info@bharatcfdsolution.com"
+                    label="email address"
+                    variant="dark"
+                  />
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E39C74]/40 bg-[#10202C] text-[#E39C74]">

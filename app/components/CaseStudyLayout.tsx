@@ -15,6 +15,7 @@ import type { ProjectSpecRow } from "@/types";
 import { buttonClasses } from "@/app/components/ui/button";
 import HomeHeader from "./home/HomeHeader";
 import HomeFooter from "./home/HomeFooter";
+import BackToTopButton from "@/app/components/ui/BackToTopButton";
 import BreadcrumbSchema from "./BreadcrumbSchema";
 import { caseStudiesList } from "./case-studies/caseStudiesData";
 
@@ -416,6 +417,7 @@ export default function CaseStudyLayout({
       </main>
 
       <HomeFooter />
+      <BackToTopButton />
     </>
   );
 }

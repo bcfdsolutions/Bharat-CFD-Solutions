@@ -84,10 +84,13 @@ export default function HomeMethodology() {
         <div className="relative mt-12">
           {/* Desktop Connecting Progress Track */}
           <div
-            className="hidden h-px w-full bg-[#172B3A]/15 lg:block"
+            className="relative hidden h-[2px] w-full bg-[#172B3A]/15 lg:block"
             aria-hidden="true"
           >
-            <div className="h-full w-full bg-[#A25832]" />
+            <div
+              className="h-full bg-[#A25832] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{ width: `${((activeStage + 1) / stages.length) * 100}%` }}
+            />
           </div>
 
           <ol className="mt-0 grid grid-cols-1 gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 lg:pt-8">
@@ -100,7 +103,8 @@ export default function HomeMethodology() {
                   key={stage.step}
                   onMouseEnter={() => setActiveStage(index)}
                   onFocus={() => setActiveStage(index)}
-                  className="flex"
+                  onClick={() => setActiveStage(index)}
+                  className="flex cursor-pointer"
                 >
                   <MotionReveal
                     delay={index * 0.05}

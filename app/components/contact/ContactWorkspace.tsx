@@ -1,8 +1,5 @@
 import {
   Building2,
-  Compass,
-  FileText,
-  Flame,
   Mail,
   MapPinned,
   MessageSquare,
@@ -11,24 +8,8 @@ import {
 } from "lucide-react";
 import ContactForm from "@/app/components/ContactForm";
 import MotionReveal from "@/app/components/home/MotionReveal";
-
-const briefChecklist = [
-  {
-    icon: FileText,
-    title: "Architectural Geometry / CAD Plans",
-    detail: "Floor layouts, section heights, façade openings & atrium geometry.",
-  },
-  {
-    icon: Flame,
-    title: "Fire or HVAC Design Basis",
-    detail: "Design fire scenarios, vent/jet-fan schedules or thermal targets.",
-  },
-  {
-    icon: Compass,
-    title: "Applicable Standards & Review Notes",
-    detail: "NBC India, NFPA 92, ASHRAE or authority review criteria.",
-  },
-];
+import CopyBadge from "@/app/components/ui/CopyBadge";
+import InteractiveBriefChecklist from "./InteractiveBriefChecklist";
 
 export default function ContactWorkspace() {
   return (
@@ -69,39 +50,53 @@ export default function ContactWorkspace() {
 
             {/* Clean Contact Info Cards */}
             <div className="mt-8 space-y-3.5">
-              <a
-                href="mailto:info@bharatcfdsolution.com"
-                className="group flex items-start gap-4 border border-[#172B3A]/12 bg-[#FAF9F6] p-4 transition-colors hover:border-[#924B27]/50 hover:bg-white"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#172B3A]/12 bg-white text-[#924B27] transition-colors group-hover:bg-[#172B3A] group-hover:text-white">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#924B27] uppercase">
-                    Technical Email
-                  </p>
-                  <p className="mt-0.5 break-all text-sm font-semibold text-[#172B3A]">
-                    info@bharatcfdsolution.com
-                  </p>
-                </div>
-              </a>
+              <div className="group flex items-center justify-between gap-3 border border-[#172B3A]/12 bg-[#FAF9F6] p-4 transition-colors hover:border-[#924B27]/50 hover:bg-white">
+                <a
+                  href="mailto:info@bharatcfdsolution.com"
+                  className="flex min-w-0 flex-1 items-start gap-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#172B3A]/12 bg-white text-[#924B27] transition-colors group-hover:bg-[#172B3A] group-hover:text-white">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#924B27] uppercase">
+                      Technical Email
+                    </p>
+                    <p className="mt-0.5 break-all text-sm font-semibold text-[#172B3A]">
+                      info@bharatcfdsolution.com
+                    </p>
+                  </div>
+                </a>
+                <CopyBadge
+                  value="info@bharatcfdsolution.com"
+                  label="email address"
+                  variant="light"
+                />
+              </div>
 
-              <a
-                href="tel:+919122540666"
-                className="group flex items-start gap-4 border border-[#172B3A]/12 bg-[#FAF9F6] p-4 transition-colors hover:border-[#924B27]/50 hover:bg-white"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#172B3A]/12 bg-white text-[#924B27] transition-colors group-hover:bg-[#172B3A] group-hover:text-white">
-                  <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#924B27] uppercase">
-                    Phone Consultation
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#172B3A]">
-                    +91 9122540666
-                  </p>
-                </div>
-              </a>
+              <div className="group flex items-center justify-between gap-3 border border-[#172B3A]/12 bg-[#FAF9F6] p-4 transition-colors hover:border-[#924B27]/50 hover:bg-white">
+                <a
+                  href="tel:+919122540666"
+                  className="flex min-w-0 flex-1 items-start gap-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#172B3A]/12 bg-white text-[#924B27] transition-colors group-hover:bg-[#172B3A] group-hover:text-white">
+                    <PhoneCall className="h-4 w-4 transition-transform duration-200 group-hover:rotate-12" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-[#924B27] uppercase">
+                      Phone Consultation
+                    </p>
+                    <p className="mt-0.5 text-sm font-semibold text-[#172B3A]">
+                      +91 9122540666
+                    </p>
+                  </div>
+                </a>
+                <CopyBadge
+                  value="+91 9122540666"
+                  label="phone number"
+                  variant="light"
+                />
+              </div>
 
               <a
                 href="https://wa.me/919122540666"
@@ -157,26 +152,9 @@ export default function ContactWorkspace() {
                   Helpful Details to Include in Your Brief
                 </h3>
               </div>
-              <ul className="mt-4 space-y-3.5">
-                {briefChecklist.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <li key={item.title} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-white/15 bg-[#1D3549] text-[#E39C74]">
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold text-white">
-                          {item.title}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[#BAC8D3]">
-                          {item.detail}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="mt-4">
+                <InteractiveBriefChecklist />
+              </div>
             </div>
           </MotionReveal>
 

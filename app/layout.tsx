@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import SmoothScroll from "./components/SmoothScroll";
 import ScrollReveal from "./components/ScrollReveal";
+import SiteLoader from "./components/SiteLoader";
 import "./globals.css";
 
 const manrope = localFont({
@@ -161,6 +162,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalGraphSchema) }}
         />
+        <SiteLoader />
         <SmoothScroll />
         <ScrollReveal />
         {children}

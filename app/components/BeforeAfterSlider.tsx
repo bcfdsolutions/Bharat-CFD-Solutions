@@ -29,9 +29,59 @@ export default function BeforeAfterSlider({
   footerText,
 }: BeforeAfterSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
+  const interactedRef = useRef(false);
   const [percent, setPercent] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [hintVisible, setHintVisible] = useState(true);
+
+  const markInteracted = useCallback(() => {
+    interactedRef.current = true;
+    setHintVisible(false);
+  }, []);
+
+  // Gentle one-time horizontal peek-nudge when first scrolled into view.
+  useEffect(() => {
+    const el = sliderRef.current;
+    if (!el || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let animFrame = 0;
+    let hasPlayed = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting || hasPlayed || interactedRef.current) return;
+        hasPlayed = true;
+        observer.disconnect();
+
+        const start = performance.now();
+        const duration = 1050;
+
+        const step = (now: number) => {
+          if (interactedRef.current) return;
+          const t = Math.min((now - start) / duration, 1);
+          // Smooth damped single-cycle oscillation (+5.5% -> -4.5% -> 0%)
+          const offset = Math.sin(t * Math.PI * 2) * (1 - t) * 6;
+          setPercent(Number((50 + offset).toFixed(2)));
+          if (t < 1) {
+            animFrame = window.requestAnimationFrame(step);
+          } else {
+            setPercent(50);
+          }
+        };
+
+        animFrame = window.requestAnimationFrame(step);
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (animFrame) window.cancelAnimationFrame(animFrame);
+    };
+  }, []);
 
   const updatePosition = useCallback((clientX: number) => {
     const el = sliderRef.current;
@@ -88,18 +138,22 @@ export default function BeforeAfterSlider({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {[
-            { label: "Left 100%", val: 98 },
-            { label: "50 / 50", val: 50 },
-            { label: "Right 100%", val: 2 },
+            { label: "Left 100%", val: 98, active: percent >= 75 },
+            { label: "50 / 50", val: 50, active: percent > 25 && percent < 75 },
+            { label: "Right 100%", val: 2, active: percent <= 25 },
           ].map((preset) => (
             <button
               key={preset.label}
               type="button"
               onClick={() => {
+                markInteracted();
                 setPercent(preset.val);
-                setHintVisible(false);
               }}
-              className="min-h-[34px] border border-white/18 bg-[#1D3549] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#E2E9EE] transition-colors hover:border-[#E39C74] hover:text-white"
+              className={`min-h-[34px] border px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                preset.active
+                  ? "border-[#E39C74] bg-[#A25832] text-white"
+                  : "border-white/18 bg-[#1D3549] text-[#E2E9EE] hover:border-[#E39C74] hover:text-white"
+              }`}
             >
               {preset.label}
             </button>
@@ -112,12 +166,12 @@ export default function BeforeAfterSlider({
         ref={sliderRef}
         onMouseDown={(e) => {
           setDragging(true);
-          setHintVisible(false);
+          markInteracted();
           updatePosition(e.clientX);
         }}
         onTouchStart={(e) => {
           setDragging(true);
-          setHintVisible(false);
+          markInteracted();
           if (e.touches[0]) updatePosition(e.touches[0].clientX);
         }}
         role="slider"
@@ -128,14 +182,14 @@ export default function BeforeAfterSlider({
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
-            setHintVisible(false);
+            markInteracted();
             setPercent((p) => Math.max(2, p - 5));
           } else if (e.key === "ArrowRight") {
-            setHintVisible(false);
+            markInteracted();
             setPercent((p) => Math.min(98, p + 5));
           }
         }}
-        className="relative aspect-[16/9] w-full cursor-ew-resize select-none overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#924B27]"
+        className="group relative aspect-[16/9] w-full cursor-ew-resize select-none overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#924B27]"
       >
         {/* RIGHT / AFTER LAYER */}
         <div className="absolute inset-0 bg-white">
@@ -186,7 +240,9 @@ export default function BeforeAfterSlider({
         {/* Drag Handle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#A25832] text-white shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+          className={`pointer-events-none absolute top-1/2 z-20 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#A25832] text-white shadow-[0_6px_18px_rgba(0,0,0,0.28)] transition-transform duration-200 group-hover:scale-110 group-hover:ring-4 group-hover:ring-[#E39C74]/35 ${
+            dragging ? "scale-110 ring-4 ring-[#E39C74]/45" : ""
+          }`}
           style={{ left: `${percent}%` }}
         >
           <ArrowLeftRight className="h-4 w-4" />

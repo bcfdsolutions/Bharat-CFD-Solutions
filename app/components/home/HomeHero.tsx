@@ -55,10 +55,17 @@ export default function HomeHero() {
           <div className="bcfd-hero-rise-4 mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href="/services"
-              className={buttonClasses({ variant: "copper", size: "lg" })}
+              className={buttonClasses({
+                variant: "copper",
+                size: "lg",
+                className: "group",
+              })}
             >
               Explore Our Expertise
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
             <Link
               href="/contact"
@@ -81,8 +88,8 @@ export default function HomeHero() {
             href="tel:+919122540666"
             className="group flex items-center gap-3.5 border-b border-white/10 pb-4 sm:border-b-0 sm:border-r sm:border-white/12 sm:pb-0 sm:pr-6"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#E39C74]/45 bg-[#10202C] text-[#E39C74] transition-colors group-hover:border-[#E39C74]">
-              <Phone className="h-4 w-4" aria-hidden="true" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#E39C74]/45 bg-[#10202C] text-[#E39C74] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[#E39C74]">
+              <Phone className="h-4 w-4 transition-transform duration-200 group-hover:rotate-12" aria-hidden="true" />
             </span>
             <span>
               <span className="block text-[10px] font-semibold tracking-[0.14em] text-[#CBD5DD] uppercase">

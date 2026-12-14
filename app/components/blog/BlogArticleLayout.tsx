@@ -14,6 +14,7 @@ import {
 import BreadcrumbSchema from "@/app/components/BreadcrumbSchema";
 import HomeHeader from "@/app/components/home/HomeHeader";
 import HomeFooter from "@/app/components/home/HomeFooter";
+import BackToTopButton from "@/app/components/ui/BackToTopButton";
 import BlogFaqAccordion from "@/app/components/blog/BlogFaqAccordion";
 import { blogPosts, type BlogPost } from "@/app/blog/blogData";
 
@@ -488,6 +489,7 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
       </main>
 
       <HomeFooter />
+      <BackToTopButton />
     </>
   );
 }

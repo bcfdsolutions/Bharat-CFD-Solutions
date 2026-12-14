@@ -90,11 +90,14 @@ export default function HomeServices() {
             className={buttonClasses({
               variant: "outline-dark",
               size: "md",
-              className: "shrink-0 self-start md:self-auto",
+              className: "group shrink-0 self-start md:self-auto",
             })}
           >
             Explore All Services
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </MotionReveal>
 
@@ -116,6 +119,15 @@ export default function HomeServices() {
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1F2B]/80 via-[#0F1F2B]/25 to-transparent"
+                />
+                {/* CAD-style copper corner registration ticks on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-[#E39C74] opacity-0 -translate-x-1 -translate-y-1 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-[#E39C74] opacity-0 translate-x-1 -translate-y-1 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
                 />
                 <div className="absolute inset-x-4 bottom-3 flex items-center justify-between">
                   <span className="bg-[#172B3A]/90 px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.12em] text-white backdrop-blur-xs">

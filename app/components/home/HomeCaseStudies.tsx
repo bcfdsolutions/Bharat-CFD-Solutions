@@ -141,10 +141,17 @@ export default function HomeCaseStudies() {
 
             <Link
               href="/case-studies"
-              className={buttonClasses({ variant: "outline-dark", size: "md" })}
+              className={buttonClasses({
+                variant: "outline-dark",
+                size: "md",
+                className: "group",
+              })}
             >
               View All Case Studies
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </MotionReveal>
@@ -181,6 +188,15 @@ export default function HomeCaseStudies() {
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0F1F2B]/85 via-[#0F1F2B]/25 to-transparent"
+                    />
+                    {/* CAD-style copper corner registration ticks */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-[#E39C74] opacity-0 -translate-x-1 -translate-y-1 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-[#E39C74] opacity-0 translate-x-1 -translate-y-1 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
                     />
                     <div className="absolute inset-x-4 bottom-3 flex flex-wrap items-center justify-between gap-2">
                       <span

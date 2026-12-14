@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,7 +39,38 @@ const regionPaths = new Set(regionLinks.map((r) => r.href));
 export default function HomeHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regionsOpen, setRegionsOpen] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const bar = progressBarRef.current;
+      if (!bar) return;
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   const isActive = (href: string) => {
     if (href === "/case-studies") {
@@ -97,10 +128,10 @@ export default function HomeHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors",
+                  "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:bg-[#A25832] after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none",
                   active
-                    ? "text-[#172B3A] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#A25832]"
-                    : "text-[#293B46] hover:text-[#9A502B]"
+                    ? "text-[#172B3A] after:scale-x-100"
+                    : "text-[#293B46] after:scale-x-0 hover:text-[#9A502B] hover:after:scale-x-100"
                 )}
               >
                 {item.label}
@@ -123,10 +154,10 @@ export default function HomeHeader() {
                 if (e.key === "Escape") setRegionsOpen(false);
               }}
               className={cn(
-                "relative inline-flex items-center gap-1 py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors",
+                "relative inline-flex items-center gap-1 py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:bg-[#A25832] after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none",
                 isRegionActive
-                  ? "text-[#172B3A] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#A25832]"
-                  : "text-[#293B46] hover:text-[#9A502B]"
+                  ? "text-[#172B3A] after:scale-x-100"
+                  : "text-[#293B46] after:scale-x-0 hover:text-[#9A502B] hover:after:scale-x-100"
               )}
             >
               <Globe2 className="h-3.5 w-3.5 text-[#A25832]" aria-hidden="true" />
@@ -169,10 +200,10 @@ export default function HomeHeader() {
           <Link
             href="/contact"
             className={cn(
-              "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors",
+              "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:bg-[#A25832] after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none",
               isActive("/contact")
-                ? "text-[#172B3A] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#A25832]"
-                : "text-[#293B46] hover:text-[#9A502B]"
+                ? "text-[#172B3A] after:scale-x-100"
+                : "text-[#293B46] after:scale-x-0 hover:text-[#9A502B] hover:after:scale-x-100"
             )}
           >
             Contact
@@ -183,10 +214,17 @@ export default function HomeHeader() {
           <div className="h-6 w-px bg-[#172B3A]/15" aria-hidden="true" />
           <Link
             href="/contact"
-            className={buttonClasses({ variant: "copper", size: "md" })}
+            className={buttonClasses({
+              variant: "copper",
+              size: "md",
+              className: "group",
+            })}
           >
             Discuss Your Project
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
@@ -289,6 +327,13 @@ export default function HomeHeader() {
           </div>
         </div>
       )}
+
+      {/* Subtle Scroll Progress Hairline */}
+      <div
+        ref={progressBarRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[#A25832]/85 will-change-transform motion-reduce:hidden"
+      />
     </header>
   );
 }
