@@ -21,6 +21,7 @@ const navItems = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
+  { label: "T² Simulator", href: "/t-squared-fire-growth-calculator" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -119,7 +120,7 @@ export default function HomeHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-4 xl:gap-5 lg:flex"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -128,7 +129,7 @@ export default function HomeHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:bg-[#A25832] after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none",
+                  "relative whitespace-nowrap py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:bg-[#A25832] after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none",
                   active
                     ? "text-[#172B3A] after:scale-x-100"
                     : "text-[#293B46] after:scale-x-0 hover:text-[#9A502B] hover:after:scale-x-100"

@@ -31,6 +31,7 @@ Note: This file serves as a structured machine-readable index of verified pages 
 - About Us & Practice Coverage: https://www.bharatcfdsolution.com/about
 - Specialized CFD & Fire Engineering Services: https://www.bharatcfdsolution.com/services
 - Case Studies Archive: https://www.bharatcfdsolution.com/case-studies
+- T² Fire Growth Calculator & FDS RAMP_Q Tool: https://www.bharatcfdsolution.com/t-squared-fire-growth-calculator
 - Technical Engineering Blog Hub: https://www.bharatcfdsolution.com/blog
 - Contact & Project Consultation Brief: https://www.bharatcfdsolution.com/contact
 - Sitemap XML: https://www.bharatcfdsolution.com/sitemap.xml

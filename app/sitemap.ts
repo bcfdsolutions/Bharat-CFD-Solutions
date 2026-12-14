@@ -31,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: "2026-12-12T00:00:00.000Z",
     },
     {
+      path: "/t-squared-fire-growth-calculator",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+      lastModified: "2026-12-14T00:00:00.000Z",
+    },
+    {
       path: "/blog",
       priority: 0.9,
       changeFrequency: "weekly" as const,
