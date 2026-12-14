@@ -39,15 +39,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD Solutions",
+      "CFD Analysis & Fire Engineering Consultancy | Bharat CFD Solutions",
     template: "%s",
   },
   description:
-    "Bharat CFD Solutions delivers computational fluid dynamics services, CFD fire simulation, smoke ventilation analysis, and HVAC CFD analysis across India.",
+    "Bharat CFD Solutions delivers computational fluid dynamics, FDS fire simulation, smoke control, and HVAC CFD analysis globally across India, Middle East, UK & North America.",
   keywords: [
-    "Computational Fluid Dynamics Services India",
-    "CFD Analysis Services India",
-    "Fire Engineering Consultancy India",
+    "Computational Fluid Dynamics Services",
+    "CFD Analysis Services",
+    "Fire Engineering Consultancy",
     "FDS Smoke Simulation",
     "HVAC CFD Modelling",
     "Performance-Based Fire Design",
@@ -86,9 +86,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     siteName: "BHARAT CFD Solutions",
     title:
-      "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD Solutions",
+      "CFD Analysis & Fire Engineering Consultancy | Bharat CFD Solutions",
     description:
-      "Advanced CFD simulation and performance-based fire engineering, smoke management, and HVAC ventilation analysis across India.",
+      "Performance-based CFD simulation, FDS fire engineering, smoke management, and HVAC ventilation analysis globally across India, UAE, Saudi Arabia, UK & North America.",
     images: [
       {
         url: "/images/combined_4MW_medium_fire_optimised_1800.png",
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "BHARAT CFD Solutions | Fire & HVAC CFD Consultancy",
     description:
-      "Computational fluid dynamics services, FDS fire and smoke simulation, and HVAC CFD analysis in India.",
+      "Computational fluid dynamics, FDS fire and smoke simulation, and HVAC CFD analysis across India, Middle East, UK & North America.",
     images: ["/images/combined_4MW_medium_fire_optimised_1800.png"],
   },
 };

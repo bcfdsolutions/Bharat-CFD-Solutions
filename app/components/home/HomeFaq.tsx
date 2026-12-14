@@ -40,13 +40,13 @@ export const homeFaqs: HomeFaqItem[] = [
     question:
       "How are CFD simulation timelines and consultancy fees determined?",
     answer:
-      "Simulation scope, turnaround time, and consultancy fees depend on geometric volume complexity, required computational mesh resolution, the number of fire/HVAC sensitivity scenarios, and reporting requirements under standards such as NBC 2016 Part 4, NFPA 92, NFPA 130, or ASHRAE. Bharat CFD Solutions scopes each engagement transparently once architectural CAD/BIM drawings and design criteria are shared.",
+      "Simulation scope, turnaround time, and consultancy fees depend on geometric volume complexity, required computational mesh resolution, the number of fire/HVAC sensitivity scenarios, and reporting requirements under standards such as NFPA 92, NFPA 130, UAE Fire & Life Safety Code, SBC 801, BS 7974, NBC 2016 Part 4, or ASHRAE. Bharat CFD Solutions scopes each engagement transparently once architectural CAD/BIM drawings and design criteria are shared.",
   },
   {
     question:
-      "How can organizations choose the right CFD service provider in India?",
+      "How can organizations choose the right CFD engineering consultancy?",
     answer:
-      "Look for an engineering consultancy with dedicated fire and HVAC domain expertise, transparent boundary-condition documentation, mesh-resolution validation, authentic solver experience in tools like NIST FDS and 3D HVAC CFD, and submission-ready technical reporting aligned with NBC India, NFPA, and ASHRAE review expectations.",
+      "Look for an engineering consultancy with dedicated fire and HVAC domain expertise, transparent boundary-condition documentation, mesh-resolution validation, authentic solver experience in tools like NIST FDS and 3D HVAC CFD, and submission-ready technical reporting aligned with NFPA, ASHRAE, UAE Fire Code, SBC 801, BS 7974, and NBC review expectations.",
   },
 ];
 
@@ -76,9 +76,11 @@ export default function HomeFaq() {
             </h2>
 
             <p className="mt-4 text-[15px] leading-relaxed text-[#475A66]">
-              Bharat CFD Solutions serves architects, developers, MEP teams, and
-              fire consultants from our Bengaluru office across India—supporting
-              NBC 2016 Part 4, NFPA 92/130, and ASHRAE performance verification.
+              Headquartered in Bengaluru, Bharat CFD Solutions serves architects,
+              developers, MEP teams, and fire consultants globally across India,
+              the Middle East, UK, Europe, and North America—supporting NFPA,
+              ASHRAE, UAE Fire &amp; Life Safety Code, SBC 801, BS 7974, and NBC
+              2016 verification.
             </p>
 
             {/* Scannable Entity Facts Card (5-Second Comprehension) */}
@@ -88,7 +90,7 @@ export default function HomeFaq() {
                   Headquarters
                 </dt>
                 <dd className="font-semibold text-[#172B3A]">
-                  Bengaluru · Pan-India Delivery
+                  Bengaluru · Global Delivery
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs">

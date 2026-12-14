@@ -14,19 +14,19 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD",
+  title: "CFD Analysis & Fire Engineering Consultancy | Bharat CFD",
   description:
-    "Bharat CFD Solutions offers Computational Fluid Dynamics services in India: CFD fire simulation, smoke ventilation, ASET & HVAC CFD analysis.",
+    "Bharat CFD Solutions delivers Computational Fluid Dynamics, FDS fire simulation, smoke control & HVAC CFD analysis globally across India, UAE, UK & US.",
   keywords: [
-    "Computational Fluid Dynamics Services India",
+    "Computational Fluid Dynamics Services",
     "CFD Analysis Services",
-    "Fire Engineering Consultancy India",
+    "Performance-Based Fire & HVAC CFD Consultancy",
     "CFD Fire Simulation",
     "HVAC CFD Analysis",
     "Smoke Propagation Analysis",
     "Fire Dynamics Simulator FDS",
-    "ASET Analysis",
-    "NBC 2016 Part 4 CFD",
+    "UAE Fire Code SBC 801 CFD",
+    "NFPA 92 BS 7974 NBC 2016 CFD",
   ],
   alternates: {
     canonical: "/",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "BHARAT CFD Solutions",
-    title: "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD",
+    title: "CFD Analysis & Fire Engineering Consultancy | Bharat CFD",
     description:
-      "Advanced CFD simulation, Fire Dynamics Simulator (FDS) smoke propagation analysis, HVAC CFD modelling and performance-based fire engineering across India.",
+      "Headquartered in Bengaluru, delivering CFD simulation, FDS smoke propagation, HVAC modelling & fire engineering globally across India, Middle East, UK & North America.",
     images: [
       {
         url: "/images/combined_4MW_medium_fire_optimised_1800.png",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD",
+    title: "CFD Analysis & Fire Engineering Consultancy | Bharat CFD",
     description:
-      "Computational fluid dynamics services, CFD fire simulation, smoke ventilation and HVAC CFD analysis in India.",
+      "Computational fluid dynamics, FDS fire & smoke simulation, and HVAC CFD consultancy serving India, UAE, Saudi Arabia, UK, Europe & North America.",
     images: ["/images/combined_4MW_medium_fire_optimised_1800.png"],
   },
 };
@@ -169,7 +169,7 @@ export default function HomePage() {
           telephone: "+91-9122540666",
           email: "info@bharatcfdsolution.com",
           contactType: "engineering consultation",
-          areaServed: "IN",
+          areaServed: ["IN", "AE", "SA", "GB", "US"],
           availableLanguage: ["English", "Hindi"],
         },
         parentOrganization: {
@@ -179,10 +179,10 @@ export default function HomePage() {
       {
         "@type": "WebPage",
         "@id": `${siteUrl}/#webpage`,
-        name: "CFD Analysis & Fire Engineering Consultancy India | Bharat CFD",
+        name: "CFD Analysis & Fire Engineering Consultancy | Bharat CFD",
         url: siteUrl,
         description:
-          "Bharat CFD Solutions offers Computational Fluid Dynamics services in India: CFD fire simulation, smoke ventilation, ASET & HVAC CFD analysis.",
+          "Bharat CFD Solutions delivers Computational Fluid Dynamics, FDS fire simulation, smoke control & HVAC CFD analysis globally across India, UAE, UK & US.",
         isPartOf: {
           "@id": `${siteUrl}/#website`,
         },
