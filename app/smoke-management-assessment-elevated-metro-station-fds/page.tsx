@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CaseStudyLayout from "../components/CaseStudyLayout";
+import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import SimulationVideoPlayer from "../components/SimulationVideoPlayer";
 
 export const metadata: Metadata = {
@@ -362,6 +363,33 @@ export default function MetroStationCaseStudyPage() {
           </p>
         </div>
       </div>
+
+      <BeforeAfterSlider
+        headerBadge="25% vs 50% Façade"
+        leftPane={{
+          imageSrc: "/images/platform_1204.png",
+          imageAlt:
+            "Elevated metro station platform FDS visibility contour with 25% facade opening",
+          badgeText: "Case 1 — 25% Opening",
+          badgeVariant: "bad",
+          infoTitle: "25% Façade Opening (Initial)",
+          infoDescription:
+            "Limited ventilation area slows smoke extraction, leading to dense platform smoke logging and lower ASET.",
+          infoVariant: "bad",
+        }}
+        rightPane={{
+          imageSrc: "/images/platform_1200.png",
+          imageAlt:
+            "Elevated metro station platform FDS visibility contour with 50% facade opening",
+          badgeText: "Case 2 — 50% Optimised",
+          badgeVariant: "good",
+          infoTitle: "50% Façade Opening (Optimised)",
+          infoDescription:
+            "Doubled free opening strengthens natural buoyancy exhaust, preserving clearer platform visibility and safer egress.",
+          infoVariant: "good",
+        }}
+        footerText="Interactive Smokeview Visibility Comparison · Drag slider left or right to compare 25% vs 50% façade opening performance"
+      />
 
       <SimulationVideoPlayer
         headerTitle="Simulation Video — Case 1 (25% Opening)"

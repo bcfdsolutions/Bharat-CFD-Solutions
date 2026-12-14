@@ -64,7 +64,7 @@ export const engineeringServices: ServiceSpec[] = [
     applications: [
       "Metro & Transit Stations",
       "Logistics Warehouses",
-      "Subsurface Car Parks",
+      "Podium & Underground Car Parking",
       "Mixed-Use Developments",
     ],
     solverLabel: "NIST FDS · Smokeview",
@@ -92,7 +92,7 @@ export const engineeringServices: ServiceSpec[] = [
     applications: [
       "Multi-Level Atriums",
       "High-Bay Warehouses",
-      "Elevated Rail Concourses",
+      "Underground Metro Stations",
       "Shopping Malls",
     ],
     solverLabel: "NIST FDS · NFPA 92",
@@ -174,12 +174,12 @@ export const engineeringServices: ServiceSpec[] = [
       "Peer-reviewable quantitative engineering reports aligned with statutory codes",
     ],
     applications: [
-      "NBC / NFPA Code Deviations",
+      "NBC / NFPA / UAE / SBC Deviations",
       "Complex Transit Hubs",
       "Mega Warehouses",
       "Supertall & Commercial Towers",
     ],
-    solverLabel: "NBC · NFPA · ASHRAE · IS",
+    solverLabel: "NFPA · ASHRAE · UAE · SBC 801 · NBC",
     keyCriterion: "Authority-Ready Quantitative Evidence",
     image: "/images/services-detail-pbd-studio.jpg",
     alt: "Engineering consultancy studio workstation showing 3D CFD thermal velocity contours alongside architectural CAD floorplans",

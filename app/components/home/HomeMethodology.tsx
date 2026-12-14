@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import { Activity, Box, FileCheck2, FileSearch, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 import MotionReveal from "./MotionReveal";
@@ -51,7 +50,6 @@ const stages = [
 
 export default function HomeMethodology() {
   const [activeStage, setActiveStage] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -89,18 +87,7 @@ export default function HomeMethodology() {
             className="hidden h-px w-full bg-[#172B3A]/15 lg:block"
             aria-hidden="true"
           >
-            {!shouldReduceMotion && (
-              <LazyMotion features={domAnimation} strict>
-                <m.div
-                  className="h-full bg-[#A25832]"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformOrigin: "left" }}
-                />
-              </LazyMotion>
-            )}
+            <div className="h-full w-full bg-[#A25832]" />
           </div>
 
           <ol className="mt-0 grid grid-cols-1 gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 lg:pt-8">

@@ -7,7 +7,7 @@ import MotionReveal from "./MotionReveal";
 const practiceSpecs = [
   { label: "Fire & Smoke", value: "FDS Plume & Visibility" },
   { label: "HVAC Airflow", value: "Thermal & Dilution CFD" },
-  { label: "Standards", value: "NBC · NFPA 92 · ASHRAE" },
+  { label: "Codes", value: "NFPA · ASHRAE · UAE · SBC 801 · NBC" },
 ];
 
 export default function HomeAbout() {
@@ -42,27 +42,10 @@ export default function HomeAbout() {
                   </div>
                 </div>
               </figure>
-
-              {/* Inset Quantitative FDS Evidence Plate */}
-              <div className="mt-4 border border-[#172B3A]/15 bg-white p-2.5 shadow-[0_12px_28px_rgba(23,43,58,0.1)] sm:ml-auto sm:mt-0 sm:w-[270px] sm:-translate-y-10 sm:translate-x-0 lg:mr-4">
-                <div className="flex items-center justify-between border-b border-[#172B3A]/10 pb-2 text-[10px] font-bold tracking-[0.12em] text-[#172B3A] uppercase">
-                  <span>FDS Solver Output</span>
-                  <span className="font-mono text-[#9A502B]">kW/m²</span>
-                </div>
-                <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden bg-white">
-                  <Image
-                    src="/images/cfd.jpeg"
-                    alt="Quantitative FDS radiant heat flux simulation model"
-                    fill
-                    sizes="(max-width: 640px) 100vw, 260px"
-                    className="object-contain"
-                  />
-                </div>
-              </div>
             </div>
 
             {/* Technical Practice Strip */}
-            <div className="mt-4 grid grid-cols-1 border border-[#172B3A]/15 bg-white sm:-mt-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 border border-[#172B3A]/15 bg-white sm:grid-cols-3">
               {practiceSpecs.map((spec, index) => (
                 <div
                   key={spec.label}
@@ -111,10 +94,11 @@ export default function HomeAbout() {
             </p>
 
             <p className="mt-4 text-[15px] leading-relaxed text-[#475A66]">
-              From Fire Dynamics Simulator (FDS) smoke propagation studies to
-              HVAC CFD analysis and performance-based fire engineering across
-              India, we translate complex fluid dynamics into actionable,
-              code-compliant design evidence.
+              Headquartered in Bengaluru, we deliver CFD engineering globally
+              across India, the Middle East, UK, Europe, and North America—from
+              Fire Dynamics Simulator (FDS) smoke propagation studies to HVAC
+              CFD analysis aligned with NBC 2016, NFPA, ASHRAE, UAE Fire &amp;
+              Life Safety Code, SBC 801, and BS 7974.
             </p>
 
             {/* Mission & Vision Architectural Cards */}

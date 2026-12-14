@@ -36,10 +36,11 @@ const deliverables = [
 
 const complianceCodes = [
   "NBC India",
-  "NFPA 92",
-  "NFPA 130 / 502",
+  "NFPA 92 / 130",
   "ASHRAE Standards",
-  "IS Codes",
+  "UAE Fire & Life Safety Code",
+  "SBC 801 (Saudi)",
+  "BS 7974 / BS 9999",
 ];
 
 export default function ServicesDeliverables() {
@@ -69,7 +70,7 @@ export default function ServicesDeliverables() {
                   src="/images/services-detail-pbd-studio.jpg"
                   alt="Engineering consultancy desk showing 3D CFD velocity simulation contours alongside architectural CAD floorplans"
                   fill
-                  quality={90}
+                  quality={82}
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
                 />

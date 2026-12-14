@@ -3,13 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-  m,
-  useReducedMotion,
-} from "framer-motion";
-import {
   ArrowLeft,
   ArrowRight,
   Check,
@@ -29,7 +22,6 @@ export default function ServicesCarousel({
   activeIndex,
   onSelectIndex,
 }: ServicesCarouselProps) {
-  const shouldReduceMotion = useReducedMotion();
   const current = engineeringServices[activeIndex];
 
   const handleStep = (delta: number) => {
@@ -129,20 +121,14 @@ export default function ServicesCarousel({
         </div>
 
         {/* Main Animated Service Spotlight Stage */}
-        <LazyMotion features={domAnimation} strict>
-          <div className="mt-6 overflow-hidden border border-[#172B3A]/14 bg-[#FAF9F6] shadow-[0_18px_48px_rgba(23,43,58,0.06)]">
-            <AnimatePresence mode="wait">
-              <m.div
-                key={current.id}
-                role="tabpanel"
-                id={`svc-panel-${current.id}`}
-                aria-labelledby={`svc-tab-${current.id}`}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12"
-              >
+        <div className="mt-6 overflow-hidden border border-[#172B3A]/14 bg-[#FAF9F6] shadow-[0_18px_48px_rgba(23,43,58,0.06)]">
+          <div
+            key={current.id}
+            role="tabpanel"
+            id={`svc-panel-${current.id}`}
+            aria-labelledby={`svc-tab-${current.id}`}
+            className="bcfd-tab-panel grid grid-cols-1 lg:grid-cols-12"
+          >
                 {/* Visual Plate Side */}
                 <div className="border-b border-[#172B3A]/12 bg-white p-3 sm:p-4 lg:col-span-7 lg:border-b-0 lg:border-r">
                   <div className="flex items-center justify-between border-b border-[#172B3A]/10 px-1.5 pb-2.5 text-[10px] font-bold tracking-[0.14em] text-[#475A66] uppercase">
@@ -159,7 +145,7 @@ export default function ServicesCarousel({
                       src={current.image}
                       alt={current.alt}
                       fill
-                      quality={90}
+                      quality={82}
                       sizes="(max-width: 1024px) 100vw, 56vw"
                       className="object-cover"
                     />
@@ -255,12 +241,10 @@ export default function ServicesCarousel({
                       View Case Studies
                     </Link>
                   </div>
-                </div>
-              </m.div>
-            </AnimatePresence>
+              </div>
+            </div>
           </div>
-        </LazyMotion>
-      </div>
-    </section>
+        </div>
+      </section>
   );
 }

@@ -21,11 +21,11 @@ const pillars = [
   },
   {
     code: "03",
-    tag: "NBC · NFPA · ASHRAE",
+    tag: "NFPA · ASHRAE · UAE · SBC 801 · NBC",
     icon: ShieldCheck,
     title: "Code-Compliant Design",
     description:
-      "Quantitative performance evidence aligned with NBC, NFPA 92, ASHRAE and statutory life-safety review requirements.",
+      "Quantitative performance evidence aligned with NBC 2016, NFPA 92, ASHRAE, UAE Fire & Life Safety Code, SBC 801, BS 7974 and statutory review.",
   },
   {
     code: "04",

@@ -56,7 +56,7 @@ export default function AtriumCaseStudyPage() {
         { label: "Simulation Tool", value: "FDS" },
         { label: "Standard Applied", value: "NFPA 92" },
         { label: "Fire Growth", value: "Fast-growth (t²)" },
-        { label: "Scenarios", value: "2 (With / Without)" },
+        { label: "Scenarios", value: "With / Without Smoke Barrier" },
         { label: "Outcome", value: "Performance-based" },
       ]}
       servicesUsed={[

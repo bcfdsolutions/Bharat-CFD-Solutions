@@ -47,7 +47,7 @@ export default function CaseStudiesHero() {
         fill
         priority
         fetchPriority="high"
-        quality={94}
+        quality={84}
         sizes="100vw"
         className="object-cover object-[70%_center] sm:object-center"
       />

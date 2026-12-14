@@ -34,7 +34,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: "/blog",
       priority: 0.9,
       changeFrequency: "weekly" as const,
-      lastModified: "2026-12-12T00:00:00.000Z",
+      lastModified: "2026-12-14T00:00:00.000Z",
+    },
+    {
+      path: "/cfd-consultancy-india",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+      lastModified: "2026-12-14T00:00:00.000Z",
+    },
+    {
+      path: "/cfd-fire-engineering-middle-east",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+      lastModified: "2026-12-14T00:00:00.000Z",
+    },
+    {
+      path: "/fire-smoke-cfd-uk-europe",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+      lastModified: "2026-12-14T00:00:00.000Z",
+    },
+    {
+      path: "/nfpa-cfd-modeling-services",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+      lastModified: "2026-12-14T00:00:00.000Z",
     },
     {
       path: "/contact",

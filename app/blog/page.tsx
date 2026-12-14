@@ -12,11 +12,11 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.bharatcfdsolution.com";
 
 export const metadata: Metadata = {
-  title: "CFD & Fire Engineering Blog India | Bharat CFD Solutions",
+  title: "CFD & Fire Engineering Blog | Global & India | Bharat CFD",
   description:
-    "Pan-India technical CFD guides: NBC 2016 Part 4 smoke control, ASET vs RSET FDS analysis, basement jet fans, EV charging fire safety, and HVAC CFD.",
+    "Technical CFD guides for India, Middle East, UK & global codes: NBC 2016, UAE Fire Code, SBC 801, NFPA, ASHRAE, ASET vs RSET, jet fans & EV safety.",
   keywords:
-    "CFD engineering blog India, NBC 2016 Part 4 CFD smoke simulation, ASET RSET FDS analysis India, basement car park jet fan CFD India, EV fire smoke simulation CFD India, HVAC CFD cleanroom data center India",
+    "CFD engineering blog, NBC 2016 Part 4 CFD, UAE Fire Life Safety Code CFD, SBC 801 car park ventilation, ASET RSET FDS metro, EV fire smoke simulation CFD, HVAC CFD cleanroom data center",
   alternates: {
     canonical: "/blog",
   },
@@ -120,7 +120,7 @@ export default function BlogIndexPage() {
             </nav>
 
             <span className="mb-3 block font-mono text-[11px] font-bold tracking-[0.2em] text-[#E39C74] uppercase">
-              — Pan-India Engineering Knowledge Hub
+              — National &amp; International Engineering Knowledge Hub
             </span>
             <h1 className="max-w-4xl font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
               CFD, Fire Engineering &amp; HVAC{" "}
@@ -128,9 +128,9 @@ export default function BlogIndexPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D7E1EA] sm:text-lg">
               Deep-dive engineering articles written for architects, MEP
-              consultants, developers, and fire officers across India—covering
-              NBC 2016 Part 4 smoke control, ASET vs RSET analysis, basement jet
-              fan systems, and mission-critical HVAC CFD.
+              consultants, developers, and fire authorities worldwide—covering
+              NBC 2016 Part 4, NFPA 92/130, ASHRAE, UAE Fire &amp; Life Safety
+              Code, SBC 801, BS 7974, and performance-based CFD verification.
             </p>
           </div>
         </section>
@@ -138,21 +138,21 @@ export default function BlogIndexPage() {
         {/* Interactive Articles Grid */}
         <BlogIndexClient posts={blogPosts} />
 
-        {/* Pan-India Coverage & Consultation Strip */}
+        {/* Global & India Coverage & Consultation Strip */}
         <section className="border-t border-[#172B3A]/12 bg-[#142636] py-14 text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-10">
             <div className="max-w-2xl">
               <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#E39C74] uppercase">
-                Pan-India Project Support
+                National &amp; International Project Support
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                Planning a Fire NOC or HVAC CFD Study in India?
+                Planning an Authority CFD or HVAC Simulation Study?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#CBD7E1] sm:text-base">
-                Supporting commercial towers, transit stations, industrial
-                warehouses, cleanrooms, and data centers across Bengaluru,
-                Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, and
-                Kolkata.
+                Headquartered in Bengaluru, supporting commercial towers, metro
+                stations, warehouses, cleanrooms, and data centers across India,
+                the Middle East (UAE &amp; Saudi Arabia), UK, Europe, and North
+                America.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

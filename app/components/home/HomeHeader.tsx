@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe2, Menu, Phone, X } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,11 +22,23 @@ const navItems = [
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
 ];
+
+const regionLinks = [
+  { label: "India (NBC 2016)", href: "/cfd-consultancy-india" },
+  {
+    label: "Middle East (UAE & SBC 801)",
+    href: "/cfd-fire-engineering-middle-east",
+  },
+  { label: "UK & Europe (BS 7974)", href: "/fire-smoke-cfd-uk-europe" },
+  { label: "USA & North America (NFPA 92)", href: "/nfpa-cfd-modeling-services" },
+];
+
+const regionPaths = new Set(regionLinks.map((r) => r.href));
 
 export default function HomeHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [regionsOpen, setRegionsOpen] = useState(false);
   const pathname = usePathname();
 
   const isActive = (href: string) => {
@@ -38,6 +50,8 @@ export default function HomeHeader() {
     }
     return pathname === href;
   };
+
+  const isRegionActive = regionPaths.has(pathname);
 
   return (
     <header className="bcfd-site-header sticky top-0 z-50 border-b border-[#172B3A]/12 bg-[#F5F4F0]/95 font-sans backdrop-blur-md">
@@ -72,7 +86,7 @@ export default function HomeHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -91,6 +105,76 @@ export default function HomeHeader() {
               </Link>
             );
           })}
+
+          {/* Subtle Regions Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setRegionsOpen(true)}
+            onMouseLeave={() => setRegionsOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={regionsOpen}
+              aria-haspopup="true"
+              onClick={() => setRegionsOpen((prev) => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setRegionsOpen(false);
+              }}
+              className={cn(
+                "relative inline-flex items-center gap-1 py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors",
+                isRegionActive
+                  ? "text-[#172B3A] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#A25832]"
+                  : "text-[#293B46] hover:text-[#9A502B]"
+              )}
+            >
+              <Globe2 className="h-3.5 w-3.5 text-[#A25832]" aria-hidden="true" />
+              <span>Regions</span>
+              <ChevronDown
+                className={cn(
+                  "h-3.5 w-3.5 transition-transform duration-150",
+                  regionsOpen && "rotate-180"
+                )}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              className={cn(
+                "absolute left-0 top-full z-50 w-64 border border-[#172B3A]/14 bg-white p-1.5 shadow-[0_14px_34px_rgba(23,43,58,0.12)] transition-all",
+                regionsOpen
+                  ? "pointer-events-auto translate-y-0 opacity-100"
+                  : "pointer-events-none -translate-y-1 opacity-0"
+              )}
+            >
+              {regionLinks.map((reg) => (
+                <Link
+                  key={reg.href}
+                  href={reg.href}
+                  onClick={() => setRegionsOpen(false)}
+                  className={cn(
+                    "block px-3.5 py-2.5 text-xs font-semibold transition-colors",
+                    pathname === reg.href
+                      ? "bg-[#F5F4F0] text-[#9A502B]"
+                      : "text-[#172B3A] hover:bg-[#F5F4F0] hover:text-[#9A502B]"
+                  )}
+                >
+                  {reg.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            href="/contact"
+            className={cn(
+              "relative py-2 text-[13px] font-semibold tracking-[0.03em] transition-colors",
+              isActive("/contact")
+                ? "text-[#172B3A] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#A25832]"
+                : "text-[#293B46] hover:text-[#9A502B]"
+            )}
+          >
+            Contact
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
@@ -142,6 +226,38 @@ export default function HomeHeader() {
                 </Link>
               );
             })}
+
+            <div className="border-b border-[#172B3A]/10 py-3">
+              <p className="mb-2 font-mono text-[10px] font-bold tracking-[0.14em] text-[#9A502B] uppercase">
+                Global Regions
+              </p>
+              <div className="grid grid-cols-1 gap-1.5 pl-2">
+                {regionLinks.map((reg) => (
+                  <Link
+                    key={reg.href}
+                    href={reg.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "py-1.5 text-xs font-semibold",
+                      pathname === reg.href ? "text-[#9A502B]" : "text-[#293B46]"
+                    )}
+                  >
+                    {reg.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <Link
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                "border-b border-[#172B3A]/10 py-3 text-sm font-semibold tracking-wide",
+                isActive("/contact") ? "text-[#9A502B]" : "text-[#172B3A]"
+              )}
+            >
+              Contact
+            </Link>
           </nav>
 
           <div className="mt-5 flex flex-col gap-3">

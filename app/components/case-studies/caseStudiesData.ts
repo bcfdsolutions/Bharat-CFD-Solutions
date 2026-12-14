@@ -74,7 +74,7 @@ export const caseStudiesList: CaseStudyItem[] = [
     tags: ["FDS", "Smoke Control", "NFPA 92"],
     specs: {
       tool: "NIST FDS",
-      scenario: "2 Scenarios (With / Without)",
+      scenario: "With / Without Smoke Barrier",
       standardOrSystem: "NFPA 92 · Fast-growth (t²)",
     },
     relatedBlog: {

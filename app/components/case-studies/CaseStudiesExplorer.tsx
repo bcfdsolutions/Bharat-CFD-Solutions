@@ -3,13 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-  m,
-  useReducedMotion,
-} from "framer-motion";
 import { ArrowRight, Eye, Layers } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui/button";
 import MotionReveal from "@/app/components/home/MotionReveal";
@@ -29,7 +22,6 @@ type VisualMode = "arch" | "fds";
 export default function CaseStudiesExplorer() {
   const [filter, setFilter] = useState<CategoryFilter>("All");
   const [visualMode, setVisualMode] = useState<VisualMode>("arch");
-  const shouldReduceMotion = useReducedMotion();
 
   const filteredStudies =
     filter === "All"
@@ -56,7 +48,7 @@ export default function CaseStudiesExplorer() {
           src={src}
           alt={alt}
           fill
-          quality={90}
+          quality={82}
           sizes={
             isFeatured
               ? "(max-width: 1024px) 100vw, 52vw"
@@ -187,16 +179,10 @@ export default function CaseStudiesExplorer() {
           })}
         </div>
 
-        <LazyMotion features={domAnimation} strict>
-          <AnimatePresence mode="wait">
-            <m.div
-              key={`${filter}-${visualMode}`}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 space-y-6"
-            >
+        <div
+          key={`${filter}-${visualMode}`}
+          className="bcfd-tab-panel mt-8 space-y-6"
+        >
               {/* Flagship Featured Card */}
               {featuredStudy && (
                 <article className="group grid grid-cols-1 overflow-hidden border border-[#172B3A]/15 bg-[#FAF9F6] shadow-[0_14px_40px_rgba(23,43,58,0.06)] transition-all duration-300 hover:border-[#924B27]/55 lg:grid-cols-12">
@@ -344,9 +330,7 @@ export default function CaseStudiesExplorer() {
                   ))}
                 </div>
               )}
-            </m.div>
-          </AnimatePresence>
-        </LazyMotion>
+        </div>
       </div>
     </section>
   );

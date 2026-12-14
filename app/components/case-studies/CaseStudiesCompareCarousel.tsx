@@ -3,13 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-  m,
-  useReducedMotion,
-} from "framer-motion";
 import { ArrowLeft, ArrowRight, GitCompareArrows } from "lucide-react";
 import { buttonClasses } from "@/app/components/ui/button";
 import MotionReveal from "@/app/components/home/MotionReveal";
@@ -18,7 +11,6 @@ import { sensitivityComparisons } from "./caseStudiesData";
 
 export default function CaseStudiesCompareCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
   const current = sensitivityComparisons[activeIndex];
 
   const handleStep = (delta: number) => {
@@ -119,19 +111,13 @@ export default function CaseStudiesCompareCarousel() {
             </div>
           </div>
 
-          <LazyMotion features={domAnimation} strict>
-            <AnimatePresence mode="wait">
-              <m.div
-                key={current.id}
-                role="tabpanel"
-                id={`cmp-panel-${current.id}`}
-                aria-labelledby={`cmp-tab-${current.id}`}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8"
-              >
+          <div
+            key={current.id}
+            role="tabpanel"
+            id={`cmp-panel-${current.id}`}
+            aria-labelledby={`cmp-tab-${current.id}`}
+            className="bcfd-tab-panel mt-8"
+          >
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                   <div>
                     <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#E39C74] uppercase">
@@ -196,9 +182,7 @@ export default function CaseStudiesCompareCarousel() {
                     </div>
                   </figure>
                 </div>
-              </m.div>
-            </AnimatePresence>
-          </LazyMotion>
+          </div>
         </div>
       </div>
     </section>

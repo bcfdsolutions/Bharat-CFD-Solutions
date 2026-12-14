@@ -9,30 +9,45 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      duration: 1.15,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-      autoRaf: true,
-      anchors: {
-        offset: -88,
-      },
-    });
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-    lenisRef.current = lenis;
+    const initLenis = () => {
+      if (cancelled) return;
+      const lenis = new Lenis({
+        lerp: 0.085,
+        duration: 1.15,
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.4,
+        autoRaf: true,
+        anchors: {
+          offset: -88,
+        },
+      });
+      lenisRef.current = lenis;
+    };
+
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(initLenis, { timeout: 250 });
+    } else {
+      timeoutId = setTimeout(initLenis, 100);
+    }
 
     return () => {
-      lenis.destroy();
+      cancelled = true;
+      if (idleId !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);

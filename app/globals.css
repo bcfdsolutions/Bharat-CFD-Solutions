@@ -58,6 +58,41 @@
   }
 }
 
+@keyframes bcfdTabIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bcfd-tab-panel {
+  animation: bcfdTabIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bcfd-motion-reveal {
+  transform: translate3d(0, 12px, 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.bcfd-motion-reveal.visible {
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcfd-tab-panel,
+  .bcfd-motion-reveal {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Subtle architectural grid texture for engineering navy sections */
 .bcfd-arch-grid {
   background-image: linear-gradient(

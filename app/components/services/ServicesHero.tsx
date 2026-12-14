@@ -30,7 +30,7 @@ const telemetryStrip = [
   {
     icon: Compass,
     label: "Code Alignment",
-    value: "NBC · NFPA 92 · ASHRAE · IS",
+    value: "NFPA · ASHRAE · UAE · SBC 801 · NBC",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function ServicesHero() {
         fill
         priority
         fetchPriority="high"
-        quality={94}
+        quality={84}
         sizes="100vw"
         className="object-cover object-[72%_center] sm:object-center"
       />

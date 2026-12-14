@@ -121,7 +121,7 @@ export default function AboutPractice() {
                   src="/images/Atrium_sens_s0000.png"
                   alt="3D Smokeview multi-level atrium domain geometry with vaulted ceiling and design fire source for CFD simulation"
                   fill
-                  quality={90}
+                  quality={82}
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-contain p-2"
                 />

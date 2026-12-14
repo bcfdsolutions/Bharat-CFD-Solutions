@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Calendar, Mail, MapPin, Phone } from "lucide-react";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -18,6 +18,16 @@ const serviceLinks = [
   { label: "Safe Egress & Evacuation", href: "/services" },
   { label: "Radiation Heat Analysis", href: "/services" },
   { label: "Performance-Based Design", href: "/services" },
+];
+
+const regionalLinks = [
+  { label: "India (NBC 2016)", href: "/cfd-consultancy-india" },
+  {
+    label: "Middle East (UAE & SBC 801)",
+    href: "/cfd-fire-engineering-middle-east",
+  },
+  { label: "UK & Europe (BS 7974)", href: "/fire-smoke-cfd-uk-europe" },
+  { label: "USA & North America (NFPA)", href: "/nfpa-cfd-modeling-services" },
 ];
 
 export default function HomeFooter() {
@@ -110,6 +120,22 @@ export default function HomeFooter() {
                 </li>
               ))}
             </ul>
+
+            <h3 className="mt-7 font-mono text-[11px] font-bold tracking-[0.16em] text-[#E39C74] uppercase">
+              Global Regions
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs">
+              {regionalLinks.map((reg) => (
+                <li key={reg.href}>
+                  <Link
+                    href={reg.href}
+                    className="inline-flex items-center text-[#CBD5DD] transition-colors hover:text-[#E39C74]"
+                  >
+                    {reg.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Contact Column */}
@@ -148,6 +174,17 @@ export default function HomeFooter() {
                 >
                   info@bharatcfdsolution.com
                 </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E39C74]/40 bg-[#10202C] text-[#E39C74]">
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <Link
+                  href="/contact#contact-form"
+                  className="font-medium text-[#E39C74] transition-colors hover:text-white"
+                >
+                  Book Online Consultation (Teams / Video) →
+                </Link>
               </li>
             </ul>
           </div>

@@ -56,10 +56,13 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
       "@type": "Thing",
       name: post.category,
     },
-    spatialCoverage: {
-      "@type": "Country",
-      name: "India",
-    },
+    spatialCoverage: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Saudi Arabia" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United States" },
+    ],
     inLanguage: "en-IN",
   };
 
@@ -134,7 +137,7 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1.5 text-[#CBD7E1]">
                   <MapPin className="h-3.5 w-3.5 text-[#E39C74]" aria-hidden="true" />
-                  Pan-India Engineering Series
+                  National &amp; International Engineering Series
                 </span>
               </div>
 
@@ -354,7 +357,7 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
                 </div>
 
                 <h3 className="mt-5 font-mono text-[11px] font-bold tracking-[0.14em] text-[#475A66] uppercase">
-                  Indian Sectors Covered
+                  Sectors &amp; Typologies
                 </h3>
                 <ul className="mt-2.5 space-y-1.5 text-[13px] text-[#364957]">
                   {post.targetSectors.map((sector) => (
@@ -392,17 +395,17 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
                 </Link>
               </div>
 
-              {/* Pan-India Consultation CTA */}
+              {/* Global & India Consultation CTA */}
               <div className="bg-[#142636] p-6 text-white">
                 <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#E39C74] uppercase">
-                  Pan-India CFD Advisory
+                  National &amp; International Advisory
                 </span>
                 <h2 className="mt-2 font-display text-xl font-bold leading-snug">
-                  Need CFD Simulation Support Anywhere in India?
+                  Need Authority-Ready CFD Simulation Support?
                 </h2>
                 <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#CBD7E1]">
-                  Share your CAD/BIM plans with our Bengaluru team for NBC Part 4
-                  smoke control, ASET/RSET, basement jet fan, or HVAC studies.
+                  Share your CAD/BIM plans with our Bengaluru team for NBC Part
+                  4, UAE Fire Code, SBC 801, BS 7974, NFPA, or ASHRAE studies.
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <Link
@@ -434,7 +437,7 @@ export default function BlogArticleLayout({ post }: { post: BlogPost }) {
                   — Continue Reading
                 </span>
                 <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#172B3A]">
-                  More Pan-India CFD Engineering Guides
+                  More CFD Engineering Guides
                 </h2>
               </div>
               <Link

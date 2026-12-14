@@ -49,7 +49,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#475A66]">
           <MapPin className="h-3.5 w-3.5 text-[#A25832]" aria-hidden="true" />
-          Serving Projects Across All Indian States &amp; Metro Corridors
+          Serving National (India) &amp; International Projects — Middle East, UK, Europe &amp; North America
         </span>
       </div>
 

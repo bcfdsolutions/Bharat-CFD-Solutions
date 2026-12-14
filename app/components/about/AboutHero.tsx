@@ -23,7 +23,7 @@ export default function AboutHero() {
         fill
         priority
         fetchPriority="high"
-        quality={94}
+        quality={84}
         sizes="100vw"
         className="object-cover object-[70%_center] sm:object-center"
       />
@@ -133,7 +133,7 @@ export default function AboutHero() {
                 Codes &amp; Standards
               </p>
               <p className="mt-0.5 text-sm font-bold text-white">
-                NBC · NFPA · ASHRAE · IS
+                NFPA · ASHRAE · UAE · SBC 801 · NBC
               </p>
             </div>
           </div>

@@ -13,7 +13,7 @@ export default function HomeHero() {
         fill
         priority
         fetchPriority="high"
-        quality={95}
+        quality={84}
         sizes="100vw"
         className="object-cover object-[66%_center] sm:object-center"
       />
@@ -124,7 +124,7 @@ export default function HomeHero() {
                 Code-Compliant Engineering
               </p>
               <p className="mt-0.5 text-[11px] tracking-[0.06em] text-[#CBD5DD] uppercase">
-                NBC · NFPA · ASHRAE
+                NFPA · ASHRAE · UAE · SBC 801 · NBC
               </p>
             </div>
           </div>

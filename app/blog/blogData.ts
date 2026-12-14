@@ -207,27 +207,34 @@ export const blogPosts: BlogPost[] = [
     slug: "aset-vs-rset-fds-smoke-tenability-analysis-india",
     articleNumber: "02",
     category: "ASET & Life Safety",
-    seoTitle: "ASET vs RSET FDS Smoke Tenability Analysis India | Bharat CFD",
+    seoTitle: "ASET vs RSET FDS Smoke Tenability Analysis | Bharat CFD",
     metaDescription:
-      "Learn how ASET vs RSET timing, NIST FDS visibility slices, CO toxicity, and NFPA 130 benchmarks validate safe evacuation in Indian metros and atriums.",
+      "Learn how ASET vs RSET timing, NIST FDS visibility slices, CO toxicity, and NFPA 130 benchmarks validate safe evacuation in metro stations and atriums.",
     keywords:
-      "ASET vs RSET analysis India, FDS smoke tenability criteria, NFPA 130 CFD metro station India, available safe egress time calculation, smoke visibility 10m CFD",
+      "ASET vs RSET analysis, FDS smoke tenability criteria, NFPA 130 CFD metro station, available safe egress time calculation, smoke visibility 10m CFD",
     title:
-      "ASET vs RSET Analysis in FDS: Tenability Engineering for Indian Metros & Atriums",
+      "ASET vs RSET Analysis in FDS: Tenability Engineering for Metro Stations & Atriums",
     subtitle:
       "How quantitative Available Safe Egress Time (ASET) modelling proves whether platform occupants and atrium visitors remain clear of critical heat, smoke visibility loss, and toxic gases.",
     excerpt:
-      "A rigorous breakdown of ASET vs RSET life-safety timelines, quantitative smoke tenability criteria, and facade opening trade-offs for Indian transit stations and public buildings.",
+      "A rigorous breakdown of ASET vs RSET life-safety timelines, quantitative smoke tenability criteria, and facade opening trade-offs for underground and elevated metro stations and public atriums.",
     image: "/images/services-detail-egress.jpg",
     imageWidth: 1152,
     imageHeight: 864,
     imageAlt:
-      "Emergency evacuation corridor tenability and smoke clearance CFD streamline visualization for Indian transit and commercial buildings",
+      "Emergency evacuation corridor tenability and smoke clearance CFD streamline visualization for metro transit stations and commercial buildings",
     publishedDate: "2026-12-12",
     publishedDisplay: "December 12, 2026",
     readTime: "7 min read",
     author: "Bharat CFD Engineering Desk",
-    standards: ["NFPA 130", "NFPA 92", "ISO 13571", "NBC 2016 Part 4"],
+    standards: [
+      "NFPA 130",
+      "NFPA 92",
+      "ISO 13571",
+      "UAE Fire Code",
+      "SBC 801",
+      "NBC 2016",
+    ],
     targetSectors: [
       "Elevated & Underground Metro Stations",
       "Railway Interchanges",
@@ -248,7 +255,7 @@ export const blogPosts: BlogPost[] = [
           "Understanding the Core ASET vs. RSET Margin in Performance-Based Design",
         paragraphs: [
           "Every performance-based fire engineering assessment rests on a clear comparison between two time histories: Available Safe Egress Time (ASET)—the time from fire ignition until environmental conditions along an escape path become untenable—and Required Safe Egress Time (RSET)—the total time occupants need to detect the alarm, react during pre-movement delay, and physically travel to a place of safety.",
-          "On high-density Indian transit projects across Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kochi, Pune, and Ahmedabad, RSET is evaluated against codes such as NFPA 130 (which targets platform clearance within 4 minutes and movement to a point of safety within 6 minutes). Only when ASET comfortably exceeds RSET—incorporating an engineering safety factor—can the station or atrium design be verified as life-safe.",
+          "On high-density metro transit projects worldwide, RSET is evaluated against benchmarks such as NFPA 130 (which targets platform clearance within 4 minutes and movement to a point of safety within 6 minutes). Only when ASET comfortably exceeds RSET—incorporating an engineering safety factor—can a metro station or atrium design be verified as life-safe.",
         ],
         bullets: [
           "RSET = Detection/Alarm Time + Pre-Movement Recognition Time + Physical Travel/Queueing Time",
@@ -326,9 +333,9 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question:
-          "Are NFPA 130 benchmarks applicable to Indian metro stations?",
+          "Are NFPA 130 benchmarks applicable to metro station projects?",
         answer:
-          "Yes. Indian metro rail corporations and MEP/fire consultants routinely adopt NFPA 130 evacuation timing targets (4-minute platform clearance, 6-minute remote point of safety) alongside NBC 2016 Part 4 requirements.",
+          "Yes. Metro rail authorities and international fire consultants routinely adopt NFPA 130 evacuation timing targets (4-minute platform clearance, 6-minute remote point of safety) alongside regional statutory codes including NBC 2016 Part 4, UAE Fire & Life Safety Code, SBC 801, and BS 9999.",
       },
       {
         question:
@@ -342,27 +349,33 @@ export const blogPosts: BlogPost[] = [
     slug: "basement-car-park-jet-fan-cfd-ventilation-india",
     articleNumber: "03",
     category: "Basement Smoke & CO",
-    seoTitle: "Basement Car Park Jet Fan CFD Ventilation India | Bharat CFD",
+    seoTitle: "Basement Car Park Jet Fan CFD: SBC 801, UAE & NBC | Bharat CFD",
     metaDescription:
-      "How jet fan CFD simulations optimize CO dilution and 4–8 MW fire smoke clearance in Indian multi-level basement car parks under NBC and ASHRAE 62.1.",
+      "Jet fan CFD ventilation for podium and basement car parks across India & Middle East: CO dilution, 4–8 MW smoke clearance, SBC 801, UAE Code & NBC.",
     keywords:
-      "basement car park jet fan CFD India, car park smoke extraction CFD, CO ventilation CFD ASHRAE 62.1 India, FDS 4MW car fire simulation, underground parking CFD",
+      "basement car park jet fan CFD, SBC 801 car park ventilation, UAE Fire Life Safety Code car park CFD, CO ventilation CFD ASHRAE 62.1, podium and underground car parking CFD",
     title:
-      "Basement Car Park Jet Fan CFD Ventilation: CO Dilution & Fire Mode in India",
+      "Basement Car Park Jet Fan CFD Ventilation: CO Dilution & Fire Mode Across India & Middle East",
     subtitle:
-      "Replacing bulky overhead ductwork with verified impulse jet fan networks in dense multi-level basements—balancing ASHRAE 62.1 normal-mode CO control and NBC fire-mode smoke clearance.",
+      "Replacing bulky overhead ductwork with verified impulse jet fan networks in multi-level podium and underground car parking—balancing ASHRAE 62.1 CO control with SBC 801, UAE Fire Code & NBC fire-mode clearance.",
     excerpt:
-      "Why Indian multi-level basements with structural drop beams and low floor-to-floor heights require 3D CFD verification for jet fan thrust alignment, CO dilution, and 4 MW car fire smoke extraction.",
+      "Why multi-level podium and underground car parking across India and Middle East countries (UAE & Saudi Arabia) require 3D CFD verification for jet fan alignment, CO dilution, and 4–8 MW fire extraction.",
     image: "/images/blog-carpark-jetfan-india.jpg",
     imageWidth: 1344,
     imageHeight: 756,
     imageAlt:
-      "Multi-level underground concrete basement car park with ceiling-mounted impulse jet fans and CFD velocity streamlines in India",
+      "Multi-level underground concrete basement car park with ceiling-mounted impulse jet fans and CFD velocity streamlines",
     publishedDate: "2026-12-12",
     publishedDisplay: "December 12, 2026",
     readTime: "8 min read",
     author: "Bharat CFD Engineering Desk",
-    standards: ["NBC 2016 Part 4", "ASHRAE 62.1", "BS 7346-7", "NIST FDS"],
+    standards: [
+      "SBC 801 (Saudi)",
+      "UAE Fire & Life Safety Code",
+      "ASHRAE 62.1",
+      "BS 7346-7",
+      "NBC 2016 Part 4",
+    ],
     targetSectors: [
       "IT Parks & Tech Campuses",
       "Residential High-Rise Basements",
@@ -380,9 +393,9 @@ export const blogPosts: BlogPost[] = [
         id: "impulse-vs-ducted-india",
         eyebrow: "Basement Engineering Reality",
         heading:
-          "Why Multi-Level Indian Basements Favor Impulse Jet Fans—With CFD Proof",
+          "Why Multi-Level Car Parks in India & Middle East Favor Jet Fans—With CFD Proof",
         paragraphs: [
-          "High land costs in Mumbai, Bengaluru, Gurugram, Noida, Hyderabad, Chennai, and Pune push commercial and residential towers toward two to four deep underground parking levels. Fitting conventional sheet-metal extract ductwork beneath concrete beams often steals critical headroom, triggers clashes with fire sprinklers and cable trays, and drives up static fan power.",
+          "High-density commercial, hospitality, and residential complexes across India and Middle East markets—including UAE (Dubai, Abu Dhabi) and Saudi Arabia (Riyadh, Jeddah)—rely on deep multi-level podium and underground car parking. Fitting conventional sheet-metal extract ductwork beneath concrete beams steals critical headroom, triggers MEP clashes, and drives up static fan power.",
           "Impulse jet fan systems eliminate sprawling horizontal distribution ducts by accelerating high-momentum air streams along drive aisles to push vehicular exhaust and fire smoke toward perimeter extract shafts. However, because air movement relies on free entrainment rather than enclosed ducts, poor fan spacing or beam interference can easily create stagnant Carbon Monoxide (CO) pockets or short-circuit fresh air supply straight to exhaust grilles.",
         ],
       },
@@ -392,7 +405,7 @@ export const blogPosts: BlogPost[] = [
         heading:
           "Dual-Mode Verification: Daily CO Dilution vs. Emergency Fire Smoke Mode",
         paragraphs: [
-          "A rigorous car park CFD mandate evaluates both day-to-day indoor air quality under ASHRAE 62.1 / NBC ventilation limits and high-temperature emergency smoke clearance under a fast-growth vehicle fire.",
+          "A rigorous car park CFD mandate evaluates both day-to-day indoor air quality under ASHRAE 62.1 limits and emergency smoke clearance aligned with Saudi Building Code (SBC 801), UAE Fire & Life Safety Code of Practice, BS 7346-7, and NBC 2016 Part 4.",
         ],
         table: {
           caption:
@@ -405,12 +418,12 @@ export const blogPosts: BlogPost[] = [
           rows: [
             [
               "Normal Daily Operation (CO Dilution)",
-              "ASHRAE 62.1 / NBC Part 8 & Local Bye-Laws",
+              "ASHRAE 62.1 / SBC 801 / UAE & NBC Bye-Laws",
               "Verify CO stays safely below ~25 ppm TWA across parking bays, ramps, and blind corners",
             ],
             [
               "Emergency Smoke Extraction (Fire Mode)",
-              "NBC Part 4 (typically 10–12 ACH) & BS 7346-7 principles",
+              "SBC 801, UAE Fire Code, BS 7346-7 & NBC (10–12 ACH)",
               "Model a 4 MW–8 MW fast-growth vehicle fire, fan activation lag, and 250–300 °C rated operation",
             ],
             [
@@ -427,7 +440,7 @@ export const blogPosts: BlogPost[] = [
         heading:
           "How Concrete Drop Beams Deflect Jet Streams Downward",
         paragraphs: [
-          "One of the highest-value discoveries CFD provides in Indian basement projects involves concrete drop beams. If a ceiling-mounted jet fan discharges across perpendicular deep beams without adequate downward tilt or clearance, the high-velocity Coanda jet hits the beam soffit and splashes straight toward the floor—stirring smoke down into occupant breathing height rather than sweeping it cleanly to the extract shaft.",
+          "One of the highest-value discoveries CFD provides in podium and basement parking projects across India and the Middle East involves concrete drop beams. If a ceiling-mounted jet fan discharges across perpendicular deep beams without adequate downward tilt or clearance, the high-velocity Coanda jet hits the beam soffit and splashes straight toward the floor—stirring smoke down into occupant breathing height rather than sweeping it cleanly to the extract shaft.",
           "Through 3D velocity vector and smoke visibility slicing at 2.0 m height, CFD engineers adjust jet fan coordinates, thrust sizing (Newtons), and discharge angles iteratively before site anchors are drilled—ensuring unobstructed lane momentum and clear firefighter approach routes.",
         ],
         bullets: [
@@ -440,9 +453,9 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question:
-          "How big a design fire is normally used for Indian basement car park CFD studies?",
+          "How big a design fire is normally used for basement car park CFD studies under SBC 801, UAE Code & NBC?",
         answer:
-          "Standard modern passenger car fire models frequently use a fast-growth Heat Release Rate curve peaking around 4 MW (sprinklered sensitivity or single-vehicle benchmark) up to 8 MW where multi-vehicle exposure or unsprinklered worst-case margins are reviewed.",
+          "Standard modern passenger car fire models frequently use a fast-growth Heat Release Rate curve peaking around 4 MW (sprinklered sensitivity or single-vehicle benchmark) up to 8 MW where multi-vehicle exposure, Civil Defense review, or unsprinklered worst-case margins are examined.",
       },
       {
         question:
@@ -452,7 +465,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question:
-          "Do jet fans need high-temperature certification for NBC compliance?",
+          "Do jet fans need high-temperature certification for SBC 801, UAE Civil Defense & NBC compliance?",
         answer:
           "Yes. Under fire mode, smoke exhaust and impulse jet fans generally require high-temperature emergency ratings (commonly 250 °C to 300 °C for 120 minutes) so thrust persists during sustained evacuation and firefighting.",
       },
@@ -594,17 +607,17 @@ export const blogPosts: BlogPost[] = [
     slug: "ev-fire-smoke-control-cfd-basement-charging-india",
     articleNumber: "05",
     category: "EV Fire & Charging Safety",
-    seoTitle: "EV Fire Smoke Control CFD for Basements in India | Bharat CFD",
+    seoTitle: "EV Fire Smoke Control CFD: UAE Code, SBC 801 & NBC | Bharat CFD",
     metaDescription:
-      "Compare 7+ MW EV battery thermal runaway vs 4 MW ICE fires in Indian basements: FDS smoke extraction, toxic HF/CO dispersion, and Fire NOC CFD design.",
+      "Compare >7 MW EV battery thermal runaway vs 4 MW ICE fires in basement parking: UAE Fire & Life Safety Code, SBC 801, NFPA & NBC FDS smoke control.",
     keywords:
-      "EV fire smoke simulation CFD India, electric vehicle basement parking CFD, EV charging bay ventilation NBC India, battery thermal runaway 7 MW HRR FDS, underground EV parking fire safety India",
+      "EV fire smoke simulation CFD, UAE Fire and Life Safety Code EV charging CFD, SBC 801 EV parking ventilation, battery thermal runaway 7 MW HRR FDS, basement EV charging fire safety",
     title:
-      "EV Fire Smoke Control & Basement Charging CFD Simulation for Indian Buildings",
+      "EV Fire Smoke Control & Basement Charging CFD Simulation: UAE, SBC 801 & Global Standards",
     subtitle:
-      "Why 20–30% EV charging penetration in multi-level Indian basements challenges conventional 4 MW car fire designs—and how FDS models > 7 MW battery thermal runaway, HF/CO toxicity, and smoke clearance.",
+      "Why dense EV charging penetration in multi-level podium and underground basements challenges traditional 4 MW car fire designs—aligned with UAE Fire & Life Safety Code, SBC 801, NFPA 88A, and NBC.",
     excerpt:
-      "A technical engineering analysis for Indian commercial towers, IT parks, and residential basements on modelling > 7 MW EV thermal runaway fires, toxic HF off-gassing, ceiling spalling heat, and jet-fan exhaust under Fire NOC review.",
+      "A technical engineering analysis for Middle East, Indian, and international developments on modelling > 7 MW EV thermal runaway fires, toxic HF off-gassing, ceiling heat exposure, and jet-fan exhaust under Civil Defense and Fire NOC review.",
     image: "/images/combined_4MW_medium_fire_optimised_1800.png",
     imageWidth: 3840,
     imageHeight: 2018,
@@ -614,7 +627,13 @@ export const blogPosts: BlogPost[] = [
     publishedDisplay: "December 12, 2026",
     readTime: "8 min read",
     author: "Bharat CFD Engineering Desk",
-    standards: ["NBC 2016 Part 4", "NFPA 88A / 92", "BS 7346-7", "NIST FDS"],
+    standards: [
+      "UAE Fire & Life Safety Code",
+      "SBC 801 (Saudi)",
+      "NFPA 88A / 92",
+      "BS 7346-7",
+      "NBC 2016 Part 4",
+    ],
     targetSectors: [
       "EV Charging Basement Hubs",
       "IT Parks & Commercial Towers",
@@ -630,11 +649,11 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         id: "ice-vs-ev-fire-physics-india",
-        eyebrow: "Emerging Indian Risk",
+        eyebrow: "Emerging Global & Middle East Risk",
         heading:
           "Why EV Thermal Runaway Demands Different CFD Assumptions Than Petrol/Diesel Fires",
         paragraphs: [
-          "Across Mumbai, Bengaluru, Delhi NCR, Pune, Hyderabad, and Chennai, commercial IT campuses, shopping malls, and high-rise apartment complexes are rapidly allocating multi-level underground parking bays to Electric Vehicle (EV) charging infrastructure. As EV adoption scales across India, state fire departments and peer reviewers are asking a sharper engineering question: is a basement smoke control system sized for an older petrol car fire resilient against a lithium-ion battery thermal runaway event?",
+          "Across the Middle East (Dubai, Abu Dhabi, Riyadh), India, the UK, and North America, commercial campuses, shopping malls, and high-rise residential complexes are rapidly allocating multi-level podium and underground parking bays to Electric Vehicle (EV) charging infrastructure. Authorities Having Jurisdiction—from UAE Civil Defense (enforcing the UAE Fire & Life Safety Code of Practice) and Saudi Civil Defense (SBC 801) to Indian Fire Departments—are increasingly scrutinizing whether systems sized for conventional cars protect against lithium-ion thermal runaway.",
           "Unlike conventional Internal Combustion Engine Vehicles (ICEVs)—which typically peak between 3 MW and 5 MW Heat Release Rate (HRR)—EV thermal runaway triggers self-sustaining exothermic reactions inside underfloor battery packs. Research studies show EV fires frequently exceed 7 MW peak HRR with sustained burning durations, rapid smoke generation that drops visibility near the fire bay within 1 to 2 minutes, and localized ceiling temperatures surging past 450 °C to 600 °C.",
         ],
         bullets: [
@@ -693,21 +712,21 @@ export const blogPosts: BlogPost[] = [
           "Coupling FDS thermal output with radiant heat flux contours also verifies safe bay zoning—demonstrating whether grouping high-power DC fast chargers near main ramp portals or exhaust plenums improves firefighter reachability and reduces multi-vehicle cascade risk.",
         ],
         callout: {
-          title: "EV Charging Placement Insight for Indian Basements",
+          title: "EV Charging Placement Insight Under UAE Code, SBC 801 & NBC",
           body: "Locating dedicated EV fast-charging bays closer to primary mechanical smoke exhaust zones or ramp air-intake boundaries—and verifying that layout in FDS before MEP finalization—dramatically improves visibility along main core stairwells.",
         },
       },
       {
         id: "pan-india-ev-noc-checklist",
-        eyebrow: "Fire NOC Readiness",
+        eyebrow: "Authority Approval Readiness",
         heading:
-          "Practical EV Basement Fire Engineering Checklist Across India",
+          "Practical EV Basement Fire Engineering Checklist (UAE Code, SBC 801 & NBC)",
         paragraphs: [
-          "As national building standards and municipal fire bye-laws continue tightening around underground EV charging stations, project teams should validate key engineering deliverables ahead of CFO submission:",
+          "As the UAE Fire & Life Safety Code of Practice, Saudi Building Code (SBC 801), and NBC guidance evolve around underground EV charging stations, project teams should validate key engineering deliverables ahead of Civil Defense or Fire NOC review:",
         ],
         bullets: [
           "Run dual sensitivity scenarios: compare standard 4 MW baseline extraction vs. > 7 MW EV thermal runaway scenarios along charging clusters",
-          "Verify high-temperature fan certification (250 °C to 300 °C for 120 minutes) and uninterrupted emergency power/FCC interlocks",
+          "Verify high-temperature fan certification (250 °C to 300 °C for 120 minutes) and emergency power/FCC interlocks required under UAE, SBC 801 & NBC codes",
           "Assess 2.0 m breathing-height visibility (≥ 10 m along primary egress routes) and toxic CO/FED concentration limits",
           "Evaluate overhead beam-to-jet-fan clearances and sprinkler radiant-cooling effectiveness between adjacent EV bays",
         ],
@@ -718,7 +737,7 @@ export const blogPosts: BlogPost[] = [
         question:
           "Are older 4 MW basement car park CFD assumptions enough for dedicated EV charging bays?",
         answer:
-          "Not always. While sprinklered single ICE cars are commonly modelled around 3–5 MW, dense EV charging clusters face higher thermal runaway risk (> 7 MW HRR), toxic HF/CO off-gassing, and longer burn times—making dedicated EV sensitivity checks strongly advisable for complex Indian basements.",
+          "Not always. While sprinklered single ICE cars are commonly modelled around 3–5 MW, dense EV charging clusters face higher thermal runaway risk (> 7 MW HRR), toxic HF/CO off-gassing, and longer burn times—making dedicated EV sensitivity checks strongly advisable under UAE Fire & Life Safety Code, SBC 801, and NBC reviews.",
       },
       {
         question:

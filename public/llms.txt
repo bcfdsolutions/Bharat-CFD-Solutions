@@ -10,7 +10,8 @@ Note: This file serves as a structured machine-readable index of verified pages 
 - Practice Focus: Computational Fluid Dynamics (CFD) simulation, Fire Dynamics Simulator (FDS) fire & smoke propagation modelling, Available Safe Egress Time (ASET) assessment, radiation heat flux analysis, and HVAC ventilation engineering
 - Experience: 5+ years of simulation consultancy expertise
 - Headquarters: 1701, Plumeria, 3/1, Rt Nagar, Richards Town, Bengaluru, Karnataka 560005, India (13.00° N, 77.60° E)
-- Service Geography: India (including Bengaluru, Mumbai, Delhi NCR, Gurugram, Noida, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata, and regional transit corridors)
+- Service Geography: Global — India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata), Middle East (UAE & Saudi Arabia — Dubai, Abu Dhabi, Riyadh, Jeddah), UK & Europe, and USA & North America
+- Reference Standards & Solvers Used: NIST Fire Dynamics Simulator (FDS), Smokeview, 3D HVAC CFD; NBC 2016 Part 4, NFPA 92/130/88A, ASHRAE 62.1/55/TC 9.9, UAE Fire & Life Safety Code, Saudi Building Code (SBC 801), BS 7974, BS 9999, Approved Document B, BS 7346-7, IBC, ISO 13571 & ISO 14644
 - Telephone / WhatsApp: +91 9122540666
 - Email: info@bharatcfdsolution.com
 - LinkedIn: https://www.linkedin.com/company/bharat-cfd-solution/
@@ -18,6 +19,12 @@ Note: This file serves as a structured machine-readable index of verified pages 
 ## Reference Standards & Solvers Used
 - Simulation Solvers: NIST Fire Dynamics Simulator (FDS), Smokeview, steady-state & transient 3D Navier-Stokes CFD
 - Codes & Engineering Frameworks: National Building Code of India (NBC 2016 Part 4), NFPA 92, NFPA 130, NFPA 88A, NFPA 502, BS 7346-7, ASHRAE 62.1, ASHRAE 55, ASHRAE TC 9.9, ISO 7730, ISO 14644
+
+## Regional Practice Pages
+- India CFD Consultancy (NBC 2016 Part 4): https://www.bharatcfdsolution.com/cfd-consultancy-india
+- Middle East CFD & Fire Engineering (UAE Fire Code & SBC 801): https://www.bharatcfdsolution.com/cfd-fire-engineering-middle-east
+- UK & Europe Performance-Based Fire CFD (BS 7974 & BS 9999): https://www.bharatcfdsolution.com/fire-smoke-cfd-uk-europe
+- USA & North America NFPA 92 & ASHRAE CFD Modeling: https://www.bharatcfdsolution.com/nfpa-cfd-modeling-services
 
 ## Primary Website Sections
 - Homepage: https://www.bharatcfdsolution.com

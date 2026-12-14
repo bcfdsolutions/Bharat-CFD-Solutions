@@ -114,7 +114,7 @@ export default function CaseStudyLayout({
             fill
             priority
             fetchPriority="high"
-            quality={92}
+            quality={84}
             sizes="100vw"
             className="object-cover object-center"
           />
