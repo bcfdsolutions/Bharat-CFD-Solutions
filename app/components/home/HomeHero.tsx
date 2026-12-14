@@ -28,24 +28,31 @@ export default function HomeHero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-5 pb-10 pt-12 sm:px-8 sm:pt-16 lg:px-10 lg:pb-14 lg:pt-24">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#E39C74]" aria-hidden="true" />
-            <p className="text-[11px] font-bold tracking-[0.2em] text-[#E39C74] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
+            <span
+              className="bcfd-hero-line h-px w-8 bg-[#E39C74]"
+              aria-hidden="true"
+            />
+            <p className="bcfd-hero-rise-1 text-[11px] font-bold tracking-[0.2em] text-[#E39C74] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
               Computational Fluid Dynamics · Fire &amp; HVAC Engineering
             </p>
           </div>
 
           <h1 className="mt-6 text-[2.25rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.75rem]">
-            Engineering Safer Environments Through{" "}
-            <span className="text-[#E39C74]">Computational Precision.</span>
+            <span className="bcfd-hero-rise-1 inline-block">
+              Engineering Safer Environments Through{" "}
+            </span>
+            <span className="bcfd-hero-rise-3 inline-block text-[#E39C74]">
+              Computational Precision.
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#F1F5F8] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] sm:text-[17px]">
+          <p className="bcfd-hero-rise-2 mt-6 max-w-xl text-base leading-relaxed text-[#F1F5F8] [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] sm:text-[17px]">
             Advanced CFD simulation and performance-based engineering solutions
             for fire safety, smoke management, ventilation and building
             performance.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="bcfd-hero-rise-4 mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href="/services"
               className={buttonClasses({ variant: "copper", size: "lg" })}

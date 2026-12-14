@@ -20,11 +20,11 @@ export default function SmoothScroll() {
     const initLenis = () => {
       if (cancelled) return;
       const lenis = new Lenis({
-        lerp: 0.085,
-        duration: 1.15,
+        lerp: 0.065,
+        duration: 1.4,
         smoothWheel: true,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1.4,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.3,
         autoRaf: true,
         anchors: {
           offset: -88,
