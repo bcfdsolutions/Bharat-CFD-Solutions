@@ -214,8 +214,24 @@ export default function HomeFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-7 text-xs text-[#A3B4C0] sm:flex-row sm:items-center">
-          <p>© 2026 Bharat CFD Solutions. All rights reserved.</p>
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-7 text-xs text-[#A3B4C0] lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <p>© 2026 Bharat CFD Solutions. All rights reserved.</p>
+            <span className="hidden text-white/25 sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <p>
+              Designed and developed by{" "}
+              <a
+                href="https://www.ignitexsolution.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#E39C74] transition-colors hover:text-white"
+              >
+                Ignitex Solution
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-6">
             <Link
               href="/privacy-policy"

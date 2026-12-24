@@ -160,14 +160,14 @@ export default function Footer() {
           </p>
 
           <p style={{ textAlign: "center", marginTop: "10px" }}>
-            Powered By -{" "}
+            Designed and developed by{" "}
             <a
-              href="https://www.insightinfosystem.com/"
+              href="https://www.ignitexsolution.com"
               className="footer-gradient"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Insight Infosystem
+              Ignitex Solution
             </a>
           </p>
         </div>
